@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI推荐测试</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/dist/css/bootstrap.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: "Microsoft YaHei", sans-serif;
+            background-color: #f5f5f5;
+            margin: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-control {
+            width: 100%;
+            padding: 10px;
+            font-size: 16px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        .btn {
+            padding: 10px 20px;
+            font-size: 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+        .btn-primary {
+            background-color: #4CAF50;
+            color: white;
+        }
+        .btn-secondary {
+            background-color: #f0f0f0;
+            color: #333;
+        }
+        .result {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f9f9f9;
+            border-radius: 4px;
+        }
+        .result h3 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+        .movie-list {
+            list-style: none;
+            padding: 0;
+        }
+        .movie-list li {
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        .movie-list li:last-child {
+            border-bottom: none;
+        }
+        .model-info {
+            margin-top: 10px;
+            padding: 10px;
+            background: #e8f5e8;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>AI推荐测试</h1>
+        
+        <div class="form-group">
+            <label for="userId">用户ID：</label>
+            <input type="number" id="userId" class="form-control" value="1" min="1">
+        </div>
+        
+        <div class="form-group">
+            <label>推荐模型：</label>
+            <div>
+                <button class="btn btn-primary" onclick="getRecommendations('cosine')">余弦相似度</button>
+                <button class="btn btn-secondary" onclick="getRecommendations('doubao')">豆包大模型</button>
+                <button class="btn btn-secondary" onclick="getRecommendations('deepseek')">DeepSeek大模型</button>
+            </div>
+        </div>
+        
+        <div class="loading" id="loading">
+            <div>加载中...</div>
+        </div>
+        
+        <div class="result" id="result">
+            <h3>推荐结果</h3>
+            <div id="recommendationContent">
+                <p>请选择推荐模型获取推荐结果</p>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function getRecommendations(model) {
+            const userId = document.getElementById('userId').value;
+            const loading = document.getElementById('loading');
+            const recommendationContent = document.getElementById('recommendationContent');
+            
+            // 显示加载状态
+            loading.style.display = 'block';
+            recommendationContent.innerHTML = '';
+            
+            // 构建API URL
+            let url = `http://localhost:8000/recommend/${userId}`;
+            if (model !== 'cosine') {
+                url += `?model=${model}`;
+            }
+            
+            // 调用API
+            $.ajax({
+                url: url,
+                method: 'GET',
+                success: function(response) {
+                    // 隐藏加载状态
+                    loading.style.display = 'none';
+                    
+                    // 显示推荐结果
+                    let html = `
+                        <div class="model-info">
+                            <strong>使用模型：</strong>${response.model_used === 'cosine' ? '余弦相似度' : response.model_used === 'doubao' ? '豆包大模型' : 'DeepSeek大模型'}
+                        </div>
+                        <h4>推荐电影ID：</h4>
+                        <ul class="movie-list">
+                    `;
+                    
+                    response.recommended_movies.forEach((movieId, index) => {
+                        html += `<li>${index + 1}. 电影ID: ${movieId}</li>`;
+                    });
+                    
+                    html += `</ul>`;
+                    recommendationContent.innerHTML = html;
+                },
+                error: function(xhr, status, error) {
+                    // 隐藏加载状态
+                    loading.style.display = 'none';
+                    
+                    // 显示错误信息
+                    recommendationContent.innerHTML = `
+                        <div style="color: red;">
+                            <strong>错误：</strong>获取推荐失败，请检查服务是否正常运行
+                        </div>
+                    `;
+                }
+            });
+        }
+        
+        // 页面加载时默认获取余弦相似度推荐
+        window.onload = function() {
+            getRecommendations('cosine');
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+  ================================================
+  MyBatis 核心配置文件
+  ================================================
+  功能：配置全局参数、类型别名和插件
+
+  配置项说明：
+  - typeAliases: 扫描实体类包，自动注册别名
+  - plugins: 分页插件等扩展功能
+
+
+  ================================================
+-->
+<!DOCTYPE configuration PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-config.dtd">
+
+<!-- ==================== 根配置节点 ==================== -->
+<configuration>
+
+	<!-- ========== 类型别名配置 ========== -->
+	<!-- 扫描指定包下的所有实体类，自动注册为首字母小写的别名 -->
+	<!-- 例如：com.dream.po.User → user -->
+	<typeAliases>
+		<package name="com.dream.po"/>
+	</typeAliases>
+
+</configuration>

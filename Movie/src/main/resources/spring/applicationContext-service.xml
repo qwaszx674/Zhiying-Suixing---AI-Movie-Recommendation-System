@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xsi:schemaLocation="
+           http://www.springframework.org/schema/beans
+           http://www.springframework.org/schema/beans/spring-beans.xsd
+           http://www.springframework.org/schema/context
+           http://www.springframework.org/schema/context/spring-context.xsd">
+
+    <!--
+      ================================================
+      业务逻辑层（Service）配置
+      ================================================
+      包含：Service组件扫描、HTTP客户端配置
+      @author Movie System Team
+      @version 2.0
+      ================================================
+    -->
+
+    <!-- ① 扫描 Service 层组件（@Service注解） -->
+    <context:component-scan base-package="com.dream.service"/>
+
+    <!-- ② 配置 RestTemplate Bean（用于调用外部 AI 推荐服务） -->
+    <bean id="restTemplate" class="org.springframework.web.client.RestTemplate"/>
+
+</beans>

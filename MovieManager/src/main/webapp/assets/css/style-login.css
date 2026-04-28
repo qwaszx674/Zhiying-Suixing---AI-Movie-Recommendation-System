@@ -1,0 +1,189 @@
+/* ================================================
+   现代化登录表单样式
+   ================================================
+   功能：提供美观的表单布局和交互效果
+
+
+   ================================================ */
+
+/* ========== 表单容器样式 ========== */
+.form-horizontal {
+    background: #fafbfc;                                    /* 浅灰背景 */
+    padding-bottom: 50px;
+    border-radius: 12px;                                    /* 圆角 */
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);          /* 柔和阴影 */
+    max-width: 500px;                                       /* 最大宽度 */
+    margin: 30px auto;                                      /* 水平居中 */
+    overflow: hidden;
+}
+
+/* ========== 表单标题样式 ========== */
+.form-horizontal .heading {
+    display: block;
+    font-size: 32px;                                        /* 大字号 */
+    font-weight: 600;                                       /* 半粗体 */
+    color: #2d3748;                                         /* 深灰色 */
+    padding: 40px 0;
+    border-bottom: 1px solid #e8e8e8;                      /* 底部分隔线 */
+    margin-bottom: 35px;
+}
+
+/* ========== 表单项组样式 ========== */
+.form-horizontal .form-group {
+    padding: 0 45px;
+    margin: 0 0 30px 0;
+    position: relative;
+}
+
+/* ========== 输入框样式 ========== */
+.form-horizontal .form-control {
+    background: #f7f8fa;                                    /* 浅灰背景 */
+    border: none;                                           /* 无边框 */
+    border-radius: 8px;                                     /* 圆角 */
+    box-shadow: none;                                       /* 无阴影 */
+    padding: 0 20px 0 50px;                                /* 左侧留图标位置 */
+    height: 46px;
+    font-size: 15px;
+    color: #333;
+    transition: all 0.3s ease;                             /* 平滑过渡 */
+}
+
+/* 输入框聚焦状态 */
+.form-horizontal .form-control:focus {
+    background: #ffffff;                                    /* 白色背景 */
+    box-shadow: 0 0 0 2px rgba(54, 162, 235, 0.2);       /* 蓝色光晕 */
+    outline: 0 none;
+    border-color: #36a2eb;                                  /* 蓝色边框 */
+}
+
+/* ========== 输入框左侧图标 ========== */
+.form-horizontal .form-group i {
+    position: absolute;
+    top: 15px;
+    left: 65px;
+    font-size: 18px;
+    color: #a0aec0;                                         /* 灰色图标 */
+    transition: all 0.3s ease;
+}
+
+/* 聚焦时图标变蓝 */
+.form-horizontal .form-control:focus + i {
+    color: #36a2eb;
+}
+
+/* ========== 帮助问号图标 ========== */
+.form-horizontal .fa-question-circle {
+    display: inline-block;
+    position: absolute;
+    top: 14px;
+    right: 65px;
+    font-size: 20px;
+    color: #808080;
+    transition: all 0.3s ease;
+}
+
+/* 问号图标悬停效果 */
+.form-horizontal .fa-question-circle:hover {
+    color: #36a2eb;
+}
+
+/* ========== 自定义复选框样式 ========== */
+.form-horizontal .main-checkbox {
+    float: left;
+    width: 22px;
+    height: 22px;
+    background: #36a2eb;                                    /* 蓝色背景 */
+    border-radius: 50%;                                     /* 圆形 */
+    position: relative;
+    margin: 3px 0 0 5px;
+    border: 1px solid #36a2eb;
+}
+
+.form-horizontal .main-checkbox label {
+    width: 22px;
+    height: 22px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    cursor: pointer;
+}
+
+/* 复选框对勾样式 */
+.form-horizontal .main-checkbox label:after {
+    content: "";
+    width: 10px;
+    height: 5px;
+    position: absolute;
+    top: 6px;
+    left: 4px;
+    border: 3px solid #fff;                                /* 白色对勾 */
+    border-top: none;
+    border-right: none;
+    background: transparent;
+    opacity: 0;                                             /* 默认隐藏 */
+    transform: rotate(-45deg);                              /* 旋转角度 */
+}
+
+/* 隐藏原生复选框 */
+.form-horizontal .main-checkbox input[type=checkbox] {
+    visibility: hidden;
+}
+
+/* 勾选后显示对勾 */
+.form-horizontal .main-checkbox input[type=checkbox]:checked + label:after {
+    opacity: 1;                                             /* 显示对勾 */
+}
+
+/* ========== 复选框旁文字样式 ========== */
+.form-horizontal .text {
+    float: left;
+    margin-left: 8px;
+    line-height: 22px;
+    padding-top: 2px;
+    text-transform: capitalize;                            /* 首字母大写 */
+    font-size: 14px;
+    color: #586674;
+}
+
+/* ========== 提交按钮样式 ========== */
+.form-horizontal .btn {
+    float: none;
+    display: block;
+    margin: 40px auto 0;
+    font-size: 16px;
+    font-weight: 500;
+    color: #fff;
+    background: #36a2eb;                                    /* 蓝色背景 */
+    border-radius: 8px;
+    padding: 12px 35px;
+    border: none;
+    text-transform: capitalize;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+/* 按钮悬停效果 */
+.form-horizontal .btn:hover {
+    background: #2a91d9;                                    /* 深蓝色 */
+    transform: translateY(-2px);                           /* 上移2px */
+    box-shadow: 0 3px 10px rgba(54, 162, 235, 0.2);      /* 阴影加深 */
+}
+
+/* ========== 移动端适配 ========== */
+@media only screen and (max-width: 479px) {
+    .form-horizontal {
+        margin: 20px;
+        border-radius: 10px;
+    }
+    .form-horizontal .form-group {
+        padding: 0 30px;
+    }
+    .form-horizontal .form-group i {
+        left: 50px;
+    }
+    .form-horizontal .btn {
+        padding: 12px 30px;
+        font-size: 15px;
+    }
+}

@@ -1,0 +1,797 @@
+2026-04-03 20:31:29 [scrapy.utils.log] INFO: Scrapy 2.11.2 started (bot: tutorial)
+2026-04-03 20:31:29 [scrapy.utils.log] INFO: Versions: lxml 6.0.2.0, libxml2 2.11.9, cssselect 1.2.0, parsel 1.9.1, w3lib 2.2.1, Twisted 25.5.0, Python 3.8.10 (tags/v3.8.10:3d8993a, May  3 2021, 11:48:03) [MSC v.1928 64 bit (AMD64)], pyOpenSSL 26.0.0 (OpenSSL 3.5.5 27 Jan 2026), cryptography 46.0.6, Platform Windows-10-10.0.22631-SP0
+2026-04-03 20:31:29 [scrapy.addons] INFO: Enabled addons:
+[]
+2026-04-03 20:31:29 [py.warnings] WARNING: c:\users\whk\appdata\local\programs\python\python38\lib\site-packages\scrapy\utils\request.py:254: ScrapyDeprecationWarning: '2.6' is a deprecated value for the 'REQUEST_FINGERPRINTER_IMPLEMENTATION' setting.
+
+It is also the default value. In other words, it is normal to get this warning if you have not defined a value for the 'REQUEST_FINGERPRINTER_IMPLEMENTATION' setting. This is so for backward compatibility reasons, but it will change in a future version of Scrapy.
+
+See the documentation of the 'REQUEST_FINGERPRINTER_IMPLEMENTATION' setting for information on how to handle this deprecation.
+  return cls(crawler)
+
+2026-04-03 20:31:29 [scrapy.middleware] INFO: Enabled extensions:
+['scrapy.extensions.corestats.CoreStats', 'scrapy.extensions.logstats.LogStats']
+2026-04-03 20:31:29 [scrapy.crawler] INFO: Overridden settings:
+{'BOT_NAME': 'tutorial',
+ 'CONCURRENT_REQUESTS': 1,
+ 'CONCURRENT_REQUESTS_PER_DOMAIN': 1,
+ 'CONCURRENT_REQUESTS_PER_IP': 1,
+ 'COOKIES_ENABLED': False,
+ 'DOWNLOAD_DELAY': 2,
+ 'LOG_FILE': 'C:/Users/whk/Downloads/Movie_Recommend-master/tutorial/spider.log',
+ 'LOG_LEVEL': 'INFO',
+ 'MEMUSAGE_ENABLED': False,
+ 'NEWSPIDER_MODULE': 'tutorial.spiders',
+ 'RETRY_HTTP_CODES': [403, 429, 500, 502, 503, 504],
+ 'RETRY_TIMES': 3,
+ 'SPIDER_MODULES': ['tutorial.spiders'],
+ 'TELNETCONSOLE_ENABLED': False}
+2026-04-03 20:31:30 [scrapy.middleware] INFO: Enabled downloader middlewares:
+['scrapy.downloadermiddlewares.httpproxy.HttpProxyMiddleware',
+ 'scrapy.downloadermiddlewares.offsite.OffsiteMiddleware',
+ 'scrapy.downloadermiddlewares.httpauth.HttpAuthMiddleware',
+ 'scrapy.downloadermiddlewares.downloadtimeout.DownloadTimeoutMiddleware',
+ 'scrapy.downloadermiddlewares.defaultheaders.DefaultHeadersMiddleware',
+ 'scrapy.downloadermiddlewares.useragent.UserAgentMiddleware',
+ 'tutorial.middlewares.TutorialDownloaderMiddleware',
+ 'scrapy.downloadermiddlewares.retry.RetryMiddleware',
+ 'scrapy.downloadermiddlewares.redirect.MetaRefreshMiddleware',
+ 'scrapy.downloadermiddlewares.httpcompression.HttpCompressionMiddleware',
+ 'scrapy.downloadermiddlewares.redirect.RedirectMiddleware',
+ 'scrapy.downloadermiddlewares.stats.DownloaderStats']
+2026-04-03 20:31:30 [scrapy.middleware] INFO: Enabled spider middlewares:
+['scrapy.spidermiddlewares.httperror.HttpErrorMiddleware',
+ 'scrapy.spidermiddlewares.referer.RefererMiddleware',
+ 'scrapy.spidermiddlewares.urllength.UrlLengthMiddleware',
+ 'scrapy.spidermiddlewares.depth.DepthMiddleware']
+2026-04-03 20:31:30 [py.warnings] WARNING: c:\users\whk\appdata\local\programs\python\python38\lib\site-packages\scrapy\pipelines\media.py:148: ScrapyDeprecationWarning: file_path(self, request, response=None, info=None) is deprecated, please use file_path(self, request, response=None, info=None, *, item=None)
+  self._check_signature(func)
+
+2026-04-03 20:31:30 [tutorial.pipelines] INFO: 数据库连接成功
+2026-04-03 20:31:30 [scrapy.middleware] INFO: Enabled item pipelines:
+['tutorial.pipelines.CustomImagePipeline',
+ 'tutorial.pipelines.TutorialPipeline']
+2026-04-03 20:31:30 [scrapy.core.engine] INFO: Spider opened
+2026-04-03 20:31:30 [scrapy.extensions.logstats] INFO: Crawled 0 pages (at 0 pages/min), scraped 0 items (at 0 items/min)
+2026-04-03 20:31:30 [douban] INFO: Downloader middleware opened
+2026-04-03 20:31:30 [douban] INFO: 开始搜索关键词：肖申克的救赎
+2026-04-03 20:31:30 [douban] ERROR: 解析搜索结果失败：'utf-8' codec can't decode byte 0xa1 in position 0: invalid start byte
+2026-04-03 20:31:33 [douban] ERROR: 解析搜索结果失败：'utf-8' codec can't decode byte 0xa1 in position 0: invalid start byte
+2026-04-03 20:31:33 [douban] ERROR: 解析搜索结果失败：'utf-8' codec can't decode byte 0xa1 in position 0: invalid start byte
+2026-04-03 20:31:35 [douban] ERROR: 解析搜索结果失败：'utf-8' codec can't decode byte 0xa1 in position 0: invalid start byte
+2026-04-03 20:31:38 [douban] ERROR: 解析搜索结果失败：'utf-8' codec can't decode byte 0xa1 in position 0: invalid start byte
+2026-04-03 20:31:41 [douban] INFO: 关键词 '盗梦空间' 搜索到 0 条结果
+2026-04-03 20:31:44 [douban] INFO: 关键词 '星际穿越' 搜索到 0 条结果
+2026-04-03 20:31:46 [douban] INFO: 关键词 '千与千寻' 搜索到 0 条结果
+2026-04-03 20:31:49 [douban] INFO: 关键词 '海上钢琴师' 搜索到 0 条结果
+2026-04-03 20:31:52 [douban] INFO: 关键词 '楚门的世界' 搜索到 0 条结果
+2026-04-03 20:31:54 [douban] INFO: 关键词 '机器人总动员' 搜索到 0 条结果
+2026-04-03 20:31:56 [douban] INFO: 关键词 '玩具总动员' 搜索到 0 条结果
+2026-04-03 20:31:59 [douban] ERROR: 解析搜索结果失败：'utf-8' codec can't decode byte 0xb1 in position 0: invalid start byte
+2026-04-03 20:32:01 [douban] ERROR: 解析搜索结果失败：'utf-8' codec can't decode byte 0xb1 in position 0: invalid start byte
+2026-04-03 20:32:03 [douban] ERROR: 解析搜索结果失败：'utf-8' codec can't decode byte 0xb1 in position 0: invalid start byte
+2026-04-03 20:32:06 [douban] ERROR: 解析搜索结果失败：'utf-8' codec can't decode byte 0xb1 in position 0: invalid start byte
+2026-04-03 20:32:07 [douban] ERROR: 解析搜索结果失败：'utf-8' codec can't decode byte 0xb1 in position 0: invalid start byte
+2026-04-03 20:32:10 [douban] INFO: 关键词 '阿凡达' 搜索到 0 条结果
+2026-04-03 20:32:13 [douban] INFO: 关键词 '流浪地球' 搜索到 0 条结果
+2026-04-03 20:32:15 [douban] INFO: 关键词 '长津湖' 搜索到 0 条结果
+2026-04-03 20:32:15 [scrapy.core.engine] INFO: Closing spider (finished)
+2026-04-03 20:32:15 [tutorial.pipelines] INFO: 数据库连接已关闭
+2026-04-03 20:32:15 [douban] INFO: 爬虫结束：finished
+2026-04-03 20:32:15 [douban] INFO: 共处理 20 个关键词
+2026-04-03 20:32:15 [scrapy.statscollectors] INFO: Dumping Scrapy stats:
+{'downloader/request_bytes': 11229,
+ 'downloader/request_count': 20,
+ 'downloader/request_method_count/GET': 20,
+ 'downloader/response_bytes': 14507,
+ 'downloader/response_count': 20,
+ 'downloader/response_status_count/200': 20,
+ 'elapsed_time_seconds': 45.777745,
+ 'finish_reason': 'finished',
+ 'finish_time': datetime.datetime(2026, 4, 3, 12, 32, 15, 988912, tzinfo=datetime.timezone.utc),
+ 'httpcompression/response_bytes': 3497,
+ 'httpcompression/response_count': 10,
+ 'log_count/ERROR': 10,
+ 'log_count/INFO': 24,
+ 'log_count/WARNING': 2,
+ 'request_depth_max': 19,
+ 'response_received_count': 20,
+ 'scheduler/dequeued': 20,
+ 'scheduler/dequeued/memory': 20,
+ 'scheduler/enqueued': 20,
+ 'scheduler/enqueued/memory': 20,
+ 'start_time': datetime.datetime(2026, 4, 3, 12, 31, 30, 211167, tzinfo=datetime.timezone.utc)}
+2026-04-03 20:32:15 [scrapy.core.engine] INFO: Spider closed (finished)
+2026-04-03 20:34:13 [scrapy.utils.log] INFO: Scrapy 2.11.2 started (bot: tutorial)
+2026-04-03 20:34:13 [scrapy.utils.log] INFO: Versions: lxml 6.0.2.0, libxml2 2.11.9, cssselect 1.2.0, parsel 1.9.1, w3lib 2.2.1, Twisted 25.5.0, Python 3.8.10 (tags/v3.8.10:3d8993a, May  3 2021, 11:48:03) [MSC v.1928 64 bit (AMD64)], pyOpenSSL 26.0.0 (OpenSSL 3.5.5 27 Jan 2026), cryptography 46.0.6, Platform Windows-10-10.0.22631-SP0
+2026-04-03 20:37:22 [scrapy.utils.log] INFO: Scrapy 2.11.2 started (bot: tutorial)
+2026-04-03 20:37:22 [scrapy.utils.log] INFO: Versions: lxml 6.0.2.0, libxml2 2.11.9, cssselect 1.2.0, parsel 1.9.1, w3lib 2.2.1, Twisted 25.5.0, Python 3.8.10 (tags/v3.8.10:3d8993a, May  3 2021, 11:48:03) [MSC v.1928 64 bit (AMD64)], pyOpenSSL 26.0.0 (OpenSSL 3.5.5 27 Jan 2026), cryptography 46.0.6, Platform Windows-10-10.0.22631-SP0
+2026-04-03 20:37:22 [scrapy.addons] INFO: Enabled addons:
+[]
+2026-04-03 20:37:22 [py.warnings] WARNING: c:\users\whk\appdata\local\programs\python\python38\lib\site-packages\scrapy\utils\request.py:254: ScrapyDeprecationWarning: '2.6' is a deprecated value for the 'REQUEST_FINGERPRINTER_IMPLEMENTATION' setting.
+
+It is also the default value. In other words, it is normal to get this warning if you have not defined a value for the 'REQUEST_FINGERPRINTER_IMPLEMENTATION' setting. This is so for backward compatibility reasons, but it will change in a future version of Scrapy.
+
+See the documentation of the 'REQUEST_FINGERPRINTER_IMPLEMENTATION' setting for information on how to handle this deprecation.
+  return cls(crawler)
+
+2026-04-03 20:37:22 [scrapy.middleware] INFO: Enabled extensions:
+['scrapy.extensions.corestats.CoreStats', 'scrapy.extensions.logstats.LogStats']
+2026-04-03 20:37:22 [scrapy.crawler] INFO: Overridden settings:
+{'BOT_NAME': 'tutorial',
+ 'CONCURRENT_REQUESTS': 1,
+ 'CONCURRENT_REQUESTS_PER_DOMAIN': 1,
+ 'CONCURRENT_REQUESTS_PER_IP': 1,
+ 'COOKIES_ENABLED': False,
+ 'DOWNLOAD_DELAY': 2,
+ 'LOG_FILE': 'C:/Users/whk/Downloads/Movie_Recommend-master/tutorial/spider.log',
+ 'LOG_LEVEL': 'INFO',
+ 'MEMUSAGE_ENABLED': False,
+ 'NEWSPIDER_MODULE': 'tutorial.spiders',
+ 'RETRY_HTTP_CODES': [403, 429, 500, 502, 503, 504],
+ 'RETRY_TIMES': 3,
+ 'SPIDER_MODULES': ['tutorial.spiders'],
+ 'TELNETCONSOLE_ENABLED': False}
+2026-04-03 20:37:22 [scrapy.middleware] INFO: Enabled downloader middlewares:
+['scrapy.downloadermiddlewares.httpproxy.HttpProxyMiddleware',
+ 'scrapy.downloadermiddlewares.offsite.OffsiteMiddleware',
+ 'scrapy.downloadermiddlewares.httpauth.HttpAuthMiddleware',
+ 'scrapy.downloadermiddlewares.downloadtimeout.DownloadTimeoutMiddleware',
+ 'scrapy.downloadermiddlewares.defaultheaders.DefaultHeadersMiddleware',
+ 'scrapy.downloadermiddlewares.useragent.UserAgentMiddleware',
+ 'tutorial.middlewares.TutorialDownloaderMiddleware',
+ 'scrapy.downloadermiddlewares.retry.RetryMiddleware',
+ 'scrapy.downloadermiddlewares.redirect.MetaRefreshMiddleware',
+ 'scrapy.downloadermiddlewares.httpcompression.HttpCompressionMiddleware',
+ 'scrapy.downloadermiddlewares.redirect.RedirectMiddleware',
+ 'scrapy.downloadermiddlewares.stats.DownloaderStats']
+2026-04-03 20:37:22 [scrapy.middleware] INFO: Enabled spider middlewares:
+['scrapy.spidermiddlewares.httperror.HttpErrorMiddleware',
+ 'scrapy.spidermiddlewares.referer.RefererMiddleware',
+ 'scrapy.spidermiddlewares.urllength.UrlLengthMiddleware',
+ 'scrapy.spidermiddlewares.depth.DepthMiddleware']
+2026-04-03 20:37:22 [py.warnings] WARNING: c:\users\whk\appdata\local\programs\python\python38\lib\site-packages\scrapy\pipelines\media.py:148: ScrapyDeprecationWarning: file_path(self, request, response=None, info=None) is deprecated, please use file_path(self, request, response=None, info=None, *, item=None)
+  self._check_signature(func)
+
+2026-04-03 20:37:22 [tutorial.pipelines] INFO: 数据库连接成功
+2026-04-03 20:37:22 [scrapy.middleware] INFO: Enabled item pipelines:
+['tutorial.pipelines.CustomImagePipeline',
+ 'tutorial.pipelines.TutorialPipeline']
+2026-04-03 20:37:22 [scrapy.core.engine] INFO: Spider opened
+2026-04-03 20:37:22 [scrapy.extensions.logstats] INFO: Crawled 0 pages (at 0 pages/min), scraped 0 items (at 0 items/min)
+2026-04-03 20:37:22 [douban] INFO: Downloader middleware opened
+2026-04-03 20:37:22 [douban] INFO: 开始搜索关键词：肖申克的救赎
+2026-04-03 20:37:23 [douban] ERROR: 解析搜索结果失败：'utf-8' codec can't decode byte 0xa1 in position 0: invalid start byte
+2026-04-03 20:37:36 [douban] ERROR: 解析搜索结果失败：'utf-8' codec can't decode byte 0xa1 in position 0: invalid start byte
+2026-04-03 20:37:37 [douban] ERROR: 解析搜索结果失败：'utf-8' codec can't decode byte 0xa1 in position 0: invalid start byte
+2026-04-03 20:37:39 [douban] ERROR: 解析搜索结果失败：'utf-8' codec can't decode byte 0xa1 in position 0: invalid start byte
+2026-04-03 20:37:42 [douban] ERROR: 解析搜索结果失败：'utf-8' codec can't decode byte 0xa1 in position 0: invalid start byte
+2026-04-03 20:37:45 [douban] INFO: 关键词 '盗梦空间' 搜索到 0 条结果
+2026-04-03 20:37:48 [douban] INFO: 关键词 '星际穿越' 搜索到 0 条结果
+2026-04-03 20:37:50 [douban] INFO: 关键词 '千与千寻' 搜索到 0 条结果
+2026-04-03 20:37:53 [douban] INFO: 关键词 '海上钢琴师' 搜索到 0 条结果
+2026-04-03 20:37:56 [douban] INFO: 关键词 '楚门的世界' 搜索到 0 条结果
+2026-04-03 20:38:01 [scrapy.utils.log] INFO: Scrapy 2.11.2 started (bot: tutorial)
+2026-04-03 20:38:01 [scrapy.utils.log] INFO: Versions: lxml 6.0.2.0, libxml2 2.11.9, cssselect 1.2.0, parsel 1.9.1, w3lib 2.2.1, Twisted 25.5.0, Python 3.8.10 (tags/v3.8.10:3d8993a, May  3 2021, 11:48:03) [MSC v.1928 64 bit (AMD64)], pyOpenSSL 26.0.0 (OpenSSL 3.5.5 27 Jan 2026), cryptography 46.0.6, Platform Windows-10-10.0.22631-SP0
+2026-04-03 20:38:01 [scrapy.addons] INFO: Enabled addons:
+[]
+2026-04-03 20:38:01 [py.warnings] WARNING: c:\users\whk\appdata\local\programs\python\python38\lib\site-packages\scrapy\utils\request.py:254: ScrapyDeprecationWarning: '2.6' is a deprecated value for the 'REQUEST_FINGERPRINTER_IMPLEMENTATION' setting.
+
+It is also the default value. In other words, it is normal to get this warning if you have not defined a value for the 'REQUEST_FINGERPRINTER_IMPLEMENTATION' setting. This is so for backward compatibility reasons, but it will change in a future version of Scrapy.
+
+See the documentation of the 'REQUEST_FINGERPRINTER_IMPLEMENTATION' setting for information on how to handle this deprecation.
+  return cls(crawler)
+
+2026-04-03 20:38:01 [scrapy.utils.log] DEBUG: Using reactor: twisted.internet.selectreactor.SelectReactor
+2026-04-03 20:38:01 [scrapy.middleware] INFO: Enabled extensions:
+['scrapy.extensions.corestats.CoreStats', 'scrapy.extensions.logstats.LogStats']
+2026-04-03 20:38:01 [scrapy.crawler] INFO: Overridden settings:
+{'BOT_NAME': 'tutorial',
+ 'CONCURRENT_REQUESTS': 1,
+ 'CONCURRENT_REQUESTS_PER_DOMAIN': 1,
+ 'CONCURRENT_REQUESTS_PER_IP': 1,
+ 'COOKIES_ENABLED': False,
+ 'DOWNLOAD_DELAY': 2,
+ 'LOG_FILE': 'C:/Users/whk/Downloads/Movie_Recommend-master/tutorial/spider.log',
+ 'MEMUSAGE_ENABLED': False,
+ 'NEWSPIDER_MODULE': 'tutorial.spiders',
+ 'RETRY_HTTP_CODES': [403, 429, 500, 502, 503, 504],
+ 'RETRY_TIMES': 3,
+ 'SPIDER_MODULES': ['tutorial.spiders'],
+ 'TELNETCONSOLE_ENABLED': False}
+2026-04-03 20:38:01 [scrapy.middleware] INFO: Enabled downloader middlewares:
+['scrapy.downloadermiddlewares.httpproxy.HttpProxyMiddleware',
+ 'scrapy.downloadermiddlewares.offsite.OffsiteMiddleware',
+ 'scrapy.downloadermiddlewares.httpauth.HttpAuthMiddleware',
+ 'scrapy.downloadermiddlewares.downloadtimeout.DownloadTimeoutMiddleware',
+ 'scrapy.downloadermiddlewares.defaultheaders.DefaultHeadersMiddleware',
+ 'scrapy.downloadermiddlewares.useragent.UserAgentMiddleware',
+ 'tutorial.middlewares.TutorialDownloaderMiddleware',
+ 'scrapy.downloadermiddlewares.retry.RetryMiddleware',
+ 'scrapy.downloadermiddlewares.redirect.MetaRefreshMiddleware',
+ 'scrapy.downloadermiddlewares.httpcompression.HttpCompressionMiddleware',
+ 'scrapy.downloadermiddlewares.redirect.RedirectMiddleware',
+ 'scrapy.downloadermiddlewares.stats.DownloaderStats']
+2026-04-03 20:38:01 [scrapy.middleware] INFO: Enabled spider middlewares:
+['scrapy.spidermiddlewares.httperror.HttpErrorMiddleware',
+ 'scrapy.spidermiddlewares.referer.RefererMiddleware',
+ 'scrapy.spidermiddlewares.urllength.UrlLengthMiddleware',
+ 'scrapy.spidermiddlewares.depth.DepthMiddleware']
+2026-04-03 20:38:01 [py.warnings] WARNING: c:\users\whk\appdata\local\programs\python\python38\lib\site-packages\scrapy\pipelines\media.py:148: ScrapyDeprecationWarning: file_path(self, request, response=None, info=None) is deprecated, please use file_path(self, request, response=None, info=None, *, item=None)
+  self._check_signature(func)
+
+2026-04-03 20:38:01 [tutorial.pipelines] INFO: 数据库连接成功
+2026-04-03 20:38:01 [scrapy.middleware] INFO: Enabled item pipelines:
+['tutorial.pipelines.CustomImagePipeline',
+ 'tutorial.pipelines.TutorialPipeline']
+2026-04-03 20:38:01 [scrapy.core.engine] INFO: Spider opened
+2026-04-03 20:38:01 [scrapy.extensions.logstats] INFO: Crawled 0 pages (at 0 pages/min), scraped 0 items (at 0 items/min)
+2026-04-03 20:38:01 [douban] INFO: Downloader middleware opened
+2026-04-03 20:38:01 [douban] INFO: 开始搜索关键词：肖申克的救赎
+2026-04-03 20:38:02 [douban] DEBUG: ✓ 成功：https://movie.douban.com/j/subject_suggest?q=%E8%82%96%E7%94%B3%E5%85%8B%E7%9A%84%E6%95%91%E8%B5%8E
+2026-04-03 20:38:02 [scrapy.core.engine] DEBUG: Crawled (200) <GET https://movie.douban.com/j/subject_suggest?q=%E8%82%96%E7%94%B3%E5%85%8B%E7%9A%84%E6%95%91%E8%B5%8E> (referer: https://movie.douban.com/)
+2026-04-03 20:38:02 [douban] ERROR: 解析搜索结果失败：'utf-8' codec can't decode byte 0xa1 in position 0: invalid start byte
+2026-04-03 20:38:02 [douban] DEBUG: ✓ 成功：https://movie.douban.com/j/subject_suggest?q=%E9%9C%B8%E7%8E%8B%E5%88%AB%E5%A7%AC
+2026-04-03 20:38:02 [scrapy.core.engine] DEBUG: Crawled (200) <GET https://movie.douban.com/j/subject_suggest?q=%E9%9C%B8%E7%8E%8B%E5%88%AB%E5%A7%AC> (referer: https://movie.douban.com/j/subject_suggest?q=%E8%82%96%E7%94%B3%E5%85%8B%E7%9A%84%E6%95%91%E8%B5%8E)
+2026-04-03 20:38:02 [douban] ERROR: 解析搜索结果失败：'utf-8' codec can't decode byte 0xa1 in position 0: invalid start byte
+2026-04-03 20:38:04 [douban] DEBUG: ✓ 成功：https://movie.douban.com/j/subject_suggest?q=%E9%98%BF%E7%94%98%E6%AD%A3%E4%BC%A0
+2026-04-03 20:38:04 [scrapy.core.engine] DEBUG: Crawled (200) <GET https://movie.douban.com/j/subject_suggest?q=%E9%98%BF%E7%94%98%E6%AD%A3%E4%BC%A0> (referer: https://movie.douban.com/j/subject_suggest?q=%E9%9C%B8%E7%8E%8B%E5%88%AB%E5%A7%AC)
+2026-04-03 20:38:04 [douban] ERROR: 解析搜索结果失败：'utf-8' codec can't decode byte 0xa1 in position 0: invalid start byte
+2026-04-03 20:38:07 [douban] DEBUG: ✓ 成功：https://movie.douban.com/j/subject_suggest?q=%E6%B3%B0%E5%9D%A6%E5%B0%BC%E5%85%8B%E5%8F%B7
+2026-04-03 20:38:07 [scrapy.core.engine] DEBUG: Crawled (200) <GET https://movie.douban.com/j/subject_suggest?q=%E6%B3%B0%E5%9D%A6%E5%B0%BC%E5%85%8B%E5%8F%B7> (referer: https://movie.douban.com/j/subject_suggest?q=%E9%98%BF%E7%94%98%E6%AD%A3%E4%BC%A0)
+2026-04-03 20:38:07 [douban] ERROR: 解析搜索结果失败：'utf-8' codec can't decode byte 0xa1 in position 0: invalid start byte
+2026-04-03 20:38:07 [douban] DEBUG: 使用代理：http://127.0.0.1:7897
+2026-04-03 20:38:09 [douban] DEBUG: ✓ 成功：https://movie.douban.com/j/subject_suggest?q=%E8%BF%99%E4%B8%AA%E6%9D%80%E6%89%8B%E4%B8%8D%E5%A4%AA%E5%86%B7
+2026-04-03 20:38:09 [scrapy.core.engine] DEBUG: Crawled (200) <GET https://movie.douban.com/j/subject_suggest?q=%E8%BF%99%E4%B8%AA%E6%9D%80%E6%89%8B%E4%B8%8D%E5%A4%AA%E5%86%B7> (referer: https://movie.douban.com/j/subject_suggest?q=%E6%B3%B0%E5%9D%A6%E5%B0%BC%E5%85%8B%E5%8F%B7)
+2026-04-03 20:38:09 [douban] ERROR: 解析搜索结果失败：'utf-8' codec can't decode byte 0xa1 in position 0: invalid start byte
+2026-04-03 20:38:10 [scrapy.utils.log] INFO: Scrapy 2.11.2 started (bot: tutorial)
+2026-04-03 20:38:10 [scrapy.utils.log] INFO: Versions: lxml 6.0.2.0, libxml2 2.11.9, cssselect 1.2.0, parsel 1.9.1, w3lib 2.2.1, Twisted 25.5.0, Python 3.8.10 (tags/v3.8.10:3d8993a, May  3 2021, 11:48:03) [MSC v.1928 64 bit (AMD64)], pyOpenSSL 26.0.0 (OpenSSL 3.5.5 27 Jan 2026), cryptography 46.0.6, Platform Windows-10-10.0.22631-SP0
+2026-04-03 20:38:10 [scrapy.addons] INFO: Enabled addons:
+[]
+2026-04-03 20:38:10 [py.warnings] WARNING: c:\users\whk\appdata\local\programs\python\python38\lib\site-packages\scrapy\utils\request.py:254: ScrapyDeprecationWarning: '2.6' is a deprecated value for the 'REQUEST_FINGERPRINTER_IMPLEMENTATION' setting.
+
+It is also the default value. In other words, it is normal to get this warning if you have not defined a value for the 'REQUEST_FINGERPRINTER_IMPLEMENTATION' setting. This is so for backward compatibility reasons, but it will change in a future version of Scrapy.
+
+See the documentation of the 'REQUEST_FINGERPRINTER_IMPLEMENTATION' setting for information on how to handle this deprecation.
+  return cls(crawler)
+
+2026-04-03 20:38:10 [scrapy.middleware] INFO: Enabled extensions:
+['scrapy.extensions.corestats.CoreStats']
+2026-04-03 20:38:10 [scrapy.crawler] INFO: Overridden settings:
+{'BOT_NAME': 'tutorial',
+ 'CONCURRENT_REQUESTS': 1,
+ 'CONCURRENT_REQUESTS_PER_DOMAIN': 1,
+ 'CONCURRENT_REQUESTS_PER_IP': 1,
+ 'COOKIES_ENABLED': False,
+ 'DOWNLOAD_DELAY': 2,
+ 'DUPEFILTER_CLASS': 'scrapy.dupefilters.BaseDupeFilter',
+ 'LOGSTATS_INTERVAL': 0,
+ 'LOG_FILE': 'C:/Users/whk/Downloads/Movie_Recommend-master/tutorial/spider.log',
+ 'LOG_LEVEL': 'INFO',
+ 'MEMUSAGE_ENABLED': False,
+ 'NEWSPIDER_MODULE': 'tutorial.spiders',
+ 'RETRY_HTTP_CODES': [403, 429, 500, 502, 503, 504],
+ 'RETRY_TIMES': 3,
+ 'SPIDER_MODULES': ['tutorial.spiders'],
+ 'TELNETCONSOLE_ENABLED': False,
+ 'USER_AGENT': "'Mozilla/5.0"}
+2026-04-03 20:38:10 [scrapy.middleware] INFO: Enabled downloader middlewares:
+['scrapy.downloadermiddlewares.httpproxy.HttpProxyMiddleware',
+ 'scrapy.downloadermiddlewares.offsite.OffsiteMiddleware',
+ 'scrapy.downloadermiddlewares.httpauth.HttpAuthMiddleware',
+ 'scrapy.downloadermiddlewares.downloadtimeout.DownloadTimeoutMiddleware',
+ 'scrapy.downloadermiddlewares.defaultheaders.DefaultHeadersMiddleware',
+ 'scrapy.downloadermiddlewares.useragent.UserAgentMiddleware',
+ 'tutorial.middlewares.TutorialDownloaderMiddleware',
+ 'scrapy.downloadermiddlewares.retry.RetryMiddleware',
+ 'scrapy.downloadermiddlewares.redirect.MetaRefreshMiddleware',
+ 'scrapy.downloadermiddlewares.httpcompression.HttpCompressionMiddleware',
+ 'scrapy.downloadermiddlewares.redirect.RedirectMiddleware',
+ 'scrapy.downloadermiddlewares.stats.DownloaderStats']
+2026-04-03 20:38:10 [scrapy.middleware] INFO: Enabled spider middlewares:
+['scrapy.spidermiddlewares.httperror.HttpErrorMiddleware',
+ 'scrapy.spidermiddlewares.referer.RefererMiddleware',
+ 'scrapy.spidermiddlewares.urllength.UrlLengthMiddleware',
+ 'scrapy.spidermiddlewares.depth.DepthMiddleware']
+2026-04-03 20:38:10 [py.warnings] WARNING: c:\users\whk\appdata\local\programs\python\python38\lib\site-packages\scrapy\pipelines\media.py:148: ScrapyDeprecationWarning: file_path(self, request, response=None, info=None) is deprecated, please use file_path(self, request, response=None, info=None, *, item=None)
+  self._check_signature(func)
+
+2026-04-03 20:38:10 [tutorial.pipelines] INFO: 数据库连接成功
+2026-04-03 20:38:10 [scrapy.middleware] INFO: Enabled item pipelines:
+['tutorial.pipelines.CustomImagePipeline',
+ 'tutorial.pipelines.TutorialPipeline']
+2026-04-03 20:38:10 [scrapy.core.engine] INFO: Spider opened
+2026-04-03 20:38:10 [default] INFO: Downloader middleware opened
+2026-04-03 20:38:12 [douban] DEBUG: ✓ 成功：https://movie.douban.com/j/subject_suggest?q=%E7%9B%97%E6%A2%A6%E7%A9%BA%E9%97%B4
+2026-04-03 20:38:12 [scrapy.core.engine] DEBUG: Crawled (200) <GET https://movie.douban.com/j/subject_suggest?q=%E7%9B%97%E6%A2%A6%E7%A9%BA%E9%97%B4> (referer: https://movie.douban.com/j/subject_suggest?q=%E8%BF%99%E4%B8%AA%E6%9D%80%E6%89%8B%E4%B8%8D%E5%A4%AA%E5%86%B7)
+2026-04-03 20:38:12 [douban] INFO: 关键词 '盗梦空间' 搜索到 0 条结果
+2026-04-03 20:38:15 [douban] DEBUG: ✓ 成功：https://movie.douban.com/j/subject_suggest?q=%E6%98%9F%E9%99%85%E7%A9%BF%E8%B6%8A
+2026-04-03 20:38:15 [scrapy.core.engine] DEBUG: Crawled (200) <GET https://movie.douban.com/j/subject_suggest?q=%E6%98%9F%E9%99%85%E7%A9%BF%E8%B6%8A> (referer: https://movie.douban.com/j/subject_suggest?q=%E8%BF%99%E4%B8%AA%E6%9D%80%E6%89%8B%E4%B8%8D%E5%A4%AA%E5%86%B7)
+2026-04-03 20:38:15 [douban] INFO: 关键词 '星际穿越' 搜索到 0 条结果
+2026-04-03 20:38:17 [douban] DEBUG: ✓ 成功：https://movie.douban.com/j/subject_suggest?q=%E5%8D%83%E4%B8%8E%E5%8D%83%E5%AF%BB
+2026-04-03 20:38:17 [scrapy.core.engine] DEBUG: Crawled (200) <GET https://movie.douban.com/j/subject_suggest?q=%E5%8D%83%E4%B8%8E%E5%8D%83%E5%AF%BB> (referer: https://movie.douban.com/j/subject_suggest?q=%E8%BF%99%E4%B8%AA%E6%9D%80%E6%89%8B%E4%B8%8D%E5%A4%AA%E5%86%B7)
+2026-04-03 20:38:17 [douban] INFO: 关键词 '千与千寻' 搜索到 0 条结果
+2026-04-03 20:38:19 [douban] DEBUG: 使用代理：http://127.0.0.1:7897
+2026-04-03 20:38:19 [douban] DEBUG: ✓ 成功：https://movie.douban.com/j/subject_suggest?q=%E6%B5%B7%E4%B8%8A%E9%92%A2%E7%90%B4%E5%B8%88
+2026-04-03 20:38:19 [scrapy.core.engine] DEBUG: Crawled (200) <GET https://movie.douban.com/j/subject_suggest?q=%E6%B5%B7%E4%B8%8A%E9%92%A2%E7%90%B4%E5%B8%88> (referer: https://movie.douban.com/j/subject_suggest?q=%E8%BF%99%E4%B8%AA%E6%9D%80%E6%89%8B%E4%B8%8D%E5%A4%AA%E5%86%B7)
+2026-04-03 20:38:20 [douban] INFO: 关键词 '海上钢琴师' 搜索到 0 条结果
+2026-04-03 20:38:22 [douban] DEBUG: ✓ 成功：https://movie.douban.com/j/subject_suggest?q=%E6%A5%9A%E9%97%A8%E7%9A%84%E4%B8%96%E7%95%8C
+2026-04-03 20:38:22 [scrapy.core.engine] DEBUG: Crawled (200) <GET https://movie.douban.com/j/subject_suggest?q=%E6%A5%9A%E9%97%A8%E7%9A%84%E4%B8%96%E7%95%8C> (referer: https://movie.douban.com/j/subject_suggest?q=%E8%BF%99%E4%B8%AA%E6%9D%80%E6%89%8B%E4%B8%8D%E5%A4%AA%E5%86%B7)
+2026-04-03 20:38:22 [douban] INFO: 关键词 '楚门的世界' 搜索到 0 条结果
+2026-04-03 20:38:25 [douban] DEBUG: ✓ 成功：https://movie.douban.com/j/subject_suggest?q=%E6%9C%BA%E5%99%A8%E4%BA%BA%E6%80%BB%E5%8A%A8%E5%91%98
+2026-04-03 20:38:25 [scrapy.core.engine] DEBUG: Crawled (200) <GET https://movie.douban.com/j/subject_suggest?q=%E6%9C%BA%E5%99%A8%E4%BA%BA%E6%80%BB%E5%8A%A8%E5%91%98> (referer: https://movie.douban.com/j/subject_suggest?q=%E8%BF%99%E4%B8%AA%E6%9D%80%E6%89%8B%E4%B8%8D%E5%A4%AA%E5%86%B7)
+2026-04-03 20:38:25 [douban] INFO: 关键词 '机器人总动员' 搜索到 0 条结果
+2026-04-03 20:38:25 [scrapy.downloadermiddlewares.retry] ERROR: Gave up retrying <GET http://(windows> (failed 4 times): 502 Bad Gateway
+2026-04-03 20:38:27 [douban] DEBUG: ✓ 成功：https://movie.douban.com/j/subject_suggest?q=%E7%8E%A9%E5%85%B7%E6%80%BB%E5%8A%A8%E5%91%98
+2026-04-03 20:38:27 [scrapy.core.engine] DEBUG: Crawled (200) <GET https://movie.douban.com/j/subject_suggest?q=%E7%8E%A9%E5%85%B7%E6%80%BB%E5%8A%A8%E5%91%98> (referer: https://movie.douban.com/j/subject_suggest?q=%E8%BF%99%E4%B8%AA%E6%9D%80%E6%89%8B%E4%B8%8D%E5%A4%AA%E5%86%B7)
+2026-04-03 20:38:27 [douban] INFO: 关键词 '玩具总动员' 搜索到 0 条结果
+2026-04-03 20:38:30 [douban] DEBUG: ✓ 成功：https://movie.douban.com/j/subject_suggest?q=%E7%8B%AE%E5%AD%90%E7%8E%8B
+2026-04-03 20:38:30 [scrapy.core.engine] DEBUG: Crawled (200) <GET https://movie.douban.com/j/subject_suggest?q=%E7%8B%AE%E5%AD%90%E7%8E%8B> (referer: https://movie.douban.com/j/subject_suggest?q=%E8%BF%99%E4%B8%AA%E6%9D%80%E6%89%8B%E4%B8%8D%E5%A4%AA%E5%86%B7)
+2026-04-03 20:38:30 [douban] INFO: 关键词 '狮子王' 搜索到 0 条结果
+2026-04-03 20:38:33 [douban] DEBUG: ✓ 成功：https://movie.douban.com/j/subject_suggest?q=%E8%9D%99%E8%9D%A0%E4%BE%A0
+2026-04-03 20:38:33 [scrapy.core.engine] DEBUG: Crawled (200) <GET https://movie.douban.com/j/subject_suggest?q=%E8%9D%99%E8%9D%A0%E4%BE%A0> (referer: https://movie.douban.com/j/subject_suggest?q=%E8%BF%99%E4%B8%AA%E6%9D%80%E6%89%8B%E4%B8%8D%E5%A4%AA%E5%86%B7)
+2026-04-03 20:38:33 [douban] INFO: 关键词 '蝙蝠侠' 搜索到 0 条结果
+2026-04-03 20:38:35 [douban] DEBUG: 使用代理：http://127.0.0.1:7897
+2026-04-03 20:38:35 [douban] DEBUG: ✓ 成功：https://movie.douban.com/j/subject_suggest?q=%E6%8C%87%E7%8E%AF%E7%8E%8B
+2026-04-03 20:38:35 [scrapy.core.engine] DEBUG: Crawled (200) <GET https://movie.douban.com/j/subject_suggest?q=%E6%8C%87%E7%8E%AF%E7%8E%8B> (referer: https://movie.douban.com/j/subject_suggest?q=%E8%BF%99%E4%B8%AA%E6%9D%80%E6%89%8B%E4%B8%8D%E5%A4%AA%E5%86%B7)
+2026-04-03 20:38:36 [douban] INFO: 关键词 '指环王' 搜索到 0 条结果
+2026-04-03 20:38:38 [douban] DEBUG: 使用代理：http://127.0.0.1:7897
+2026-04-03 20:38:38 [douban] DEBUG: ✓ 成功：https://movie.douban.com/j/subject_suggest?q=%E5%93%88%E5%88%A9%E6%B3%A2%E7%89%B9
+2026-04-03 20:38:38 [scrapy.core.engine] DEBUG: Crawled (200) <GET https://movie.douban.com/j/subject_suggest?q=%E5%93%88%E5%88%A9%E6%B3%A2%E7%89%B9> (referer: https://movie.douban.com/j/subject_suggest?q=%E8%BF%99%E4%B8%AA%E6%9D%80%E6%89%8B%E4%B8%8D%E5%A4%AA%E5%86%B7)
+2026-04-03 20:38:38 [douban] INFO: 关键词 '哈利波特' 搜索到 0 条结果
+2026-04-03 20:38:40 [douban] DEBUG: ✓ 成功：https://movie.douban.com/j/subject_suggest?q=%E5%A4%8D%E4%BB%87%E8%80%85%E8%81%94%E7%9B%9F
+2026-04-03 20:38:40 [scrapy.core.engine] DEBUG: Crawled (200) <GET https://movie.douban.com/j/subject_suggest?q=%E5%A4%8D%E4%BB%87%E8%80%85%E8%81%94%E7%9B%9F> (referer: https://movie.douban.com/j/subject_suggest?q=%E8%BF%99%E4%B8%AA%E6%9D%80%E6%89%8B%E4%B8%8D%E5%A4%AA%E5%86%B7)
+2026-04-03 20:38:40 [douban] INFO: 关键词 '复仇者联盟' 搜索到 0 条结果
+2026-04-03 20:38:42 [douban] DEBUG: ✓ 成功：https://movie.douban.com/j/subject_suggest?q=%E9%98%BF%E5%87%A1%E8%BE%BE
+2026-04-03 20:38:42 [scrapy.core.engine] DEBUG: Crawled (200) <GET https://movie.douban.com/j/subject_suggest?q=%E9%98%BF%E5%87%A1%E8%BE%BE> (referer: https://movie.douban.com/j/subject_suggest?q=%E8%BF%99%E4%B8%AA%E6%9D%80%E6%89%8B%E4%B8%8D%E5%A4%AA%E5%86%B7)
+2026-04-03 20:38:42 [douban] INFO: 关键词 '阿凡达' 搜索到 0 条结果
+2026-04-03 20:38:44 [douban] DEBUG: ✓ 成功：https://movie.douban.com/j/subject_suggest?q=%E6%B5%81%E6%B5%AA%E5%9C%B0%E7%90%83
+2026-04-03 20:38:44 [scrapy.core.engine] DEBUG: Crawled (200) <GET https://movie.douban.com/j/subject_suggest?q=%E6%B5%81%E6%B5%AA%E5%9C%B0%E7%90%83> (referer: https://movie.douban.com/j/subject_suggest?q=%E8%BF%99%E4%B8%AA%E6%9D%80%E6%89%8B%E4%B8%8D%E5%A4%AA%E5%86%B7)
+2026-04-03 20:38:45 [douban] INFO: 关键词 '流浪地球' 搜索到 0 条结果
+2026-04-03 20:38:47 [douban] DEBUG: ✓ 成功：https://movie.douban.com/j/subject_suggest?q=%E9%95%BF%E6%B4%A5%E6%B9%96
+2026-04-03 20:38:47 [scrapy.core.engine] DEBUG: Crawled (200) <GET https://movie.douban.com/j/subject_suggest?q=%E9%95%BF%E6%B4%A5%E6%B9%96> (referer: https://movie.douban.com/j/subject_suggest?q=%E8%BF%99%E4%B8%AA%E6%9D%80%E6%89%8B%E4%B8%8D%E5%A4%AA%E5%86%B7)
+2026-04-03 20:38:47 [douban] INFO: 关键词 '长津湖' 搜索到 0 条结果
+2026-04-03 20:38:47 [scrapy.core.engine] INFO: Closing spider (finished)
+2026-04-03 20:38:47 [tutorial.pipelines] INFO: 数据库连接已关闭
+2026-04-03 20:38:47 [douban] INFO: 爬虫结束：finished
+2026-04-03 20:38:47 [douban] INFO: 共处理 20 个关键词
+2026-04-03 20:38:47 [scrapy.statscollectors] INFO: Dumping Scrapy stats:
+{'downloader/request_bytes': 11521,
+ 'downloader/request_count': 20,
+ 'downloader/request_method_count/GET': 20,
+ 'downloader/response_bytes': 12321,
+ 'downloader/response_count': 20,
+ 'downloader/response_status_count/200': 20,
+ 'elapsed_time_seconds': 45.55144,
+ 'finish_reason': 'finished',
+ 'finish_time': datetime.datetime(2026, 4, 3, 12, 38, 47, 282228, tzinfo=datetime.timezone.utc),
+ 'httpcompression/response_bytes': 1316,
+ 'httpcompression/response_count': 5,
+ 'log_count/DEBUG': 45,
+ 'log_count/ERROR': 5,
+ 'log_count/INFO': 29,
+ 'log_count/WARNING': 2,
+ 'request_depth_max': 19,
+ 'response_received_count': 20,
+ 'scheduler/dequeued': 20,
+ 'scheduler/dequeued/memory': 20,
+ 'scheduler/enqueued': 20,
+ 'scheduler/enqueued/memory': 20,
+ 'start_time': datetime.datetime(2026, 4, 3, 12, 38, 1, 730788, tzinfo=datetime.timezone.utc)}
+2026-04-03 20:38:47 [scrapy.core.engine] INFO: Spider closed (finished)
+2026-04-03 20:39:20 [scrapy.utils.log] INFO: Scrapy 2.11.2 started (bot: tutorial)
+2026-04-03 20:39:20 [scrapy.utils.log] INFO: Versions: lxml 6.0.2.0, libxml2 2.11.9, cssselect 1.2.0, parsel 1.9.1, w3lib 2.2.1, Twisted 25.5.0, Python 3.8.10 (tags/v3.8.10:3d8993a, May  3 2021, 11:48:03) [MSC v.1928 64 bit (AMD64)], pyOpenSSL 26.0.0 (OpenSSL 3.5.5 27 Jan 2026), cryptography 46.0.6, Platform Windows-10-10.0.22631-SP0
+2026-04-03 20:39:20 [scrapy.addons] INFO: Enabled addons:
+[]
+2026-04-03 20:39:20 [py.warnings] WARNING: c:\users\whk\appdata\local\programs\python\python38\lib\site-packages\scrapy\utils\request.py:254: ScrapyDeprecationWarning: '2.6' is a deprecated value for the 'REQUEST_FINGERPRINTER_IMPLEMENTATION' setting.
+
+It is also the default value. In other words, it is normal to get this warning if you have not defined a value for the 'REQUEST_FINGERPRINTER_IMPLEMENTATION' setting. This is so for backward compatibility reasons, but it will change in a future version of Scrapy.
+
+See the documentation of the 'REQUEST_FINGERPRINTER_IMPLEMENTATION' setting for information on how to handle this deprecation.
+  return cls(crawler)
+
+2026-04-03 20:39:20 [scrapy.middleware] INFO: Enabled extensions:
+['scrapy.extensions.corestats.CoreStats', 'scrapy.extensions.logstats.LogStats']
+2026-04-03 20:39:20 [scrapy.crawler] INFO: Overridden settings:
+{'BOT_NAME': 'tutorial',
+ 'CONCURRENT_REQUESTS': 1,
+ 'CONCURRENT_REQUESTS_PER_DOMAIN': 1,
+ 'CONCURRENT_REQUESTS_PER_IP': 1,
+ 'COOKIES_ENABLED': False,
+ 'DOWNLOAD_DELAY': 2,
+ 'LOG_FILE': 'C:/Users/whk/Downloads/Movie_Recommend-master/tutorial/spider.log',
+ 'LOG_LEVEL': 'INFO',
+ 'MEMUSAGE_ENABLED': False,
+ 'NEWSPIDER_MODULE': 'tutorial.spiders',
+ 'RETRY_HTTP_CODES': [403, 429, 500, 502, 503, 504],
+ 'RETRY_TIMES': 3,
+ 'SPIDER_MODULES': ['tutorial.spiders'],
+ 'TELNETCONSOLE_ENABLED': False}
+2026-04-03 20:39:20 [scrapy.middleware] INFO: Enabled downloader middlewares:
+['scrapy.downloadermiddlewares.httpproxy.HttpProxyMiddleware',
+ 'scrapy.downloadermiddlewares.offsite.OffsiteMiddleware',
+ 'scrapy.downloadermiddlewares.httpauth.HttpAuthMiddleware',
+ 'scrapy.downloadermiddlewares.downloadtimeout.DownloadTimeoutMiddleware',
+ 'scrapy.downloadermiddlewares.defaultheaders.DefaultHeadersMiddleware',
+ 'scrapy.downloadermiddlewares.useragent.UserAgentMiddleware',
+ 'tutorial.middlewares.TutorialDownloaderMiddleware',
+ 'scrapy.downloadermiddlewares.retry.RetryMiddleware',
+ 'scrapy.downloadermiddlewares.redirect.MetaRefreshMiddleware',
+ 'scrapy.downloadermiddlewares.httpcompression.HttpCompressionMiddleware',
+ 'scrapy.downloadermiddlewares.redirect.RedirectMiddleware',
+ 'scrapy.downloadermiddlewares.stats.DownloaderStats']
+2026-04-03 20:39:20 [scrapy.middleware] INFO: Enabled spider middlewares:
+['scrapy.spidermiddlewares.httperror.HttpErrorMiddleware',
+ 'scrapy.spidermiddlewares.referer.RefererMiddleware',
+ 'scrapy.spidermiddlewares.urllength.UrlLengthMiddleware',
+ 'scrapy.spidermiddlewares.depth.DepthMiddleware']
+2026-04-03 20:39:20 [py.warnings] WARNING: c:\users\whk\appdata\local\programs\python\python38\lib\site-packages\scrapy\pipelines\media.py:148: ScrapyDeprecationWarning: file_path(self, request, response=None, info=None) is deprecated, please use file_path(self, request, response=None, info=None, *, item=None)
+  self._check_signature(func)
+
+2026-04-03 20:39:20 [tutorial.pipelines] INFO: 数据库连接成功
+2026-04-03 20:39:20 [scrapy.middleware] INFO: Enabled item pipelines:
+['tutorial.pipelines.CustomImagePipeline',
+ 'tutorial.pipelines.TutorialPipeline']
+2026-04-03 20:39:20 [scrapy.core.engine] INFO: Spider opened
+2026-04-03 20:39:20 [scrapy.extensions.logstats] INFO: Crawled 0 pages (at 0 pages/min), scraped 0 items (at 0 items/min)
+2026-04-03 20:39:20 [douban] INFO: Downloader middleware opened
+2026-04-03 20:39:20 [douban] INFO: 开始搜索关键词：肖申克的救赎
+2026-04-03 20:39:20 [douban] INFO: 关键词 '肖申克的救赎' 搜索到 0 条结果
+2026-04-03 20:39:23 [douban] INFO: 关键词 '霸王别姬' 搜索到 0 条结果
+2026-04-03 20:39:25 [douban] INFO: 关键词 '阿甘正传' 搜索到 0 条结果
+2026-04-03 20:39:27 [douban] INFO: 关键词 '泰坦尼克号' 搜索到 0 条结果
+2026-04-03 20:39:30 [douban] INFO: 关键词 '这个杀手不太冷' 搜索到 0 条结果
+2026-04-03 20:39:32 [douban] INFO: 关键词 '盗梦空间' 搜索到 0 条结果
+2026-04-03 20:39:35 [douban] INFO: 关键词 '星际穿越' 搜索到 0 条结果
+2026-04-03 20:39:37 [douban] INFO: 关键词 '千与千寻' 搜索到 0 条结果
+2026-04-03 20:39:40 [douban] INFO: 关键词 '海上钢琴师' 搜索到 0 条结果
+2026-04-03 20:39:42 [douban] INFO: 关键词 '楚门的世界' 搜索到 0 条结果
+2026-04-03 20:39:44 [douban] INFO: 关键词 '机器人总动员' 搜索到 0 条结果
+2026-04-03 20:39:47 [douban] INFO: 关键词 '玩具总动员' 搜索到 0 条结果
+2026-04-03 20:39:50 [douban] INFO: 关键词 '狮子王' 搜索到 0 条结果
+2026-04-03 20:39:53 [douban] INFO: 关键词 '蝙蝠侠' 搜索到 0 条结果
+2026-04-03 20:39:56 [douban] INFO: 关键词 '指环王' 搜索到 0 条结果
+2026-04-03 20:39:59 [douban] ERROR: 解析搜索结果失败：'utf-8' codec can't decode byte 0xb1 in position 0: invalid start byte
+2026-04-03 20:40:00 [douban] ERROR: 解析搜索结果失败：'utf-8' codec can't decode byte 0xb1 in position 0: invalid start byte
+2026-04-03 20:40:03 [douban] ERROR: 解析搜索结果失败：'utf-8' codec can't decode byte 0xb1 in position 0: invalid start byte
+2026-04-03 20:40:05 [douban] ERROR: 解析搜索结果失败：'utf-8' codec can't decode byte 0xb1 in position 0: invalid start byte
+2026-04-03 20:40:07 [douban] ERROR: 解析搜索结果失败：'utf-8' codec can't decode byte 0xb1 in position 0: invalid start byte
+2026-04-03 20:40:07 [scrapy.core.engine] INFO: Closing spider (finished)
+2026-04-03 20:40:07 [tutorial.pipelines] INFO: 数据库连接已关闭
+2026-04-03 20:40:07 [douban] INFO: 爬虫结束：finished
+2026-04-03 20:40:07 [douban] INFO: 共处理 19 个关键词
+2026-04-03 20:40:07 [scrapy.statscollectors] INFO: Dumping Scrapy stats:
+{'downloader/request_bytes': 9566,
+ 'downloader/request_count': 20,
+ 'downloader/request_method_count/GET': 20,
+ 'downloader/response_bytes': 13009,
+ 'downloader/response_count': 20,
+ 'downloader/response_status_count/200': 20,
+ 'elapsed_time_seconds': 47.109201,
+ 'finish_reason': 'finished',
+ 'finish_time': datetime.datetime(2026, 4, 3, 12, 40, 7, 325721, tzinfo=datetime.timezone.utc),
+ 'httpcompression/response_bytes': 2004,
+ 'httpcompression/response_count': 5,
+ 'log_count/ERROR': 5,
+ 'log_count/INFO': 29,
+ 'log_count/WARNING': 2,
+ 'request_depth_max': 19,
+ 'response_received_count': 20,
+ 'scheduler/dequeued': 20,
+ 'scheduler/dequeued/memory': 20,
+ 'scheduler/enqueued': 20,
+ 'scheduler/enqueued/memory': 20,
+ 'start_time': datetime.datetime(2026, 4, 3, 12, 39, 20, 216520, tzinfo=datetime.timezone.utc)}
+2026-04-03 20:40:07 [scrapy.core.engine] INFO: Spider closed (finished)
+2026-04-03 20:44:58 [scrapy.utils.log] INFO: Scrapy 2.11.2 started (bot: tutorial)
+2026-04-03 20:44:58 [scrapy.utils.log] INFO: Versions: lxml 6.0.2.0, libxml2 2.11.9, cssselect 1.2.0, parsel 1.9.1, w3lib 2.2.1, Twisted 25.5.0, Python 3.8.10 (tags/v3.8.10:3d8993a, May  3 2021, 11:48:03) [MSC v.1928 64 bit (AMD64)], pyOpenSSL 26.0.0 (OpenSSL 3.5.5 27 Jan 2026), cryptography 46.0.6, Platform Windows-10-10.0.22631-SP0
+2026-04-03 20:44:58 [scrapy.addons] INFO: Enabled addons:
+[]
+2026-04-03 20:44:58 [py.warnings] WARNING: c:\users\whk\appdata\local\programs\python\python38\lib\site-packages\scrapy\utils\request.py:254: ScrapyDeprecationWarning: '2.6' is a deprecated value for the 'REQUEST_FINGERPRINTER_IMPLEMENTATION' setting.
+
+It is also the default value. In other words, it is normal to get this warning if you have not defined a value for the 'REQUEST_FINGERPRINTER_IMPLEMENTATION' setting. This is so for backward compatibility reasons, but it will change in a future version of Scrapy.
+
+See the documentation of the 'REQUEST_FINGERPRINTER_IMPLEMENTATION' setting for information on how to handle this deprecation.
+  return cls(crawler)
+
+2026-04-03 20:44:58 [scrapy.middleware] INFO: Enabled extensions:
+['scrapy.extensions.corestats.CoreStats', 'scrapy.extensions.logstats.LogStats']
+2026-04-03 20:44:58 [scrapy.crawler] INFO: Overridden settings:
+{'BOT_NAME': 'tutorial',
+ 'CONCURRENT_REQUESTS': 1,
+ 'CONCURRENT_REQUESTS_PER_DOMAIN': 1,
+ 'CONCURRENT_REQUESTS_PER_IP': 1,
+ 'COOKIES_ENABLED': False,
+ 'DOWNLOAD_DELAY': 2,
+ 'LOG_FILE': 'C:/Users/whk/Downloads/Movie_Recommend-master/tutorial/spider.log',
+ 'LOG_LEVEL': 'INFO',
+ 'MEMUSAGE_ENABLED': False,
+ 'NEWSPIDER_MODULE': 'tutorial.spiders',
+ 'RETRY_HTTP_CODES': [403, 429, 500, 502, 503, 504],
+ 'RETRY_TIMES': 3,
+ 'SPIDER_MODULES': ['tutorial.spiders'],
+ 'TELNETCONSOLE_ENABLED': False}
+2026-04-03 20:44:58 [scrapy.middleware] INFO: Enabled downloader middlewares:
+['scrapy.downloadermiddlewares.httpproxy.HttpProxyMiddleware',
+ 'scrapy.downloadermiddlewares.offsite.OffsiteMiddleware',
+ 'scrapy.downloadermiddlewares.httpauth.HttpAuthMiddleware',
+ 'scrapy.downloadermiddlewares.downloadtimeout.DownloadTimeoutMiddleware',
+ 'scrapy.downloadermiddlewares.defaultheaders.DefaultHeadersMiddleware',
+ 'scrapy.downloadermiddlewares.useragent.UserAgentMiddleware',
+ 'tutorial.middlewares.TutorialDownloaderMiddleware',
+ 'scrapy.downloadermiddlewares.retry.RetryMiddleware',
+ 'scrapy.downloadermiddlewares.redirect.MetaRefreshMiddleware',
+ 'scrapy.downloadermiddlewares.httpcompression.HttpCompressionMiddleware',
+ 'scrapy.downloadermiddlewares.redirect.RedirectMiddleware',
+ 'scrapy.downloadermiddlewares.stats.DownloaderStats']
+2026-04-03 20:44:58 [scrapy.middleware] INFO: Enabled spider middlewares:
+['scrapy.spidermiddlewares.httperror.HttpErrorMiddleware',
+ 'scrapy.spidermiddlewares.referer.RefererMiddleware',
+ 'scrapy.spidermiddlewares.urllength.UrlLengthMiddleware',
+ 'scrapy.spidermiddlewares.depth.DepthMiddleware']
+2026-04-03 20:44:58 [py.warnings] WARNING: c:\users\whk\appdata\local\programs\python\python38\lib\site-packages\scrapy\pipelines\media.py:148: ScrapyDeprecationWarning: file_path(self, request, response=None, info=None) is deprecated, please use file_path(self, request, response=None, info=None, *, item=None)
+  self._check_signature(func)
+
+2026-04-03 20:44:58 [tutorial.pipelines] INFO: 数据库连接成功
+2026-04-03 20:44:58 [scrapy.middleware] INFO: Enabled item pipelines:
+['tutorial.pipelines.CustomImagePipeline',
+ 'tutorial.pipelines.TutorialPipeline']
+2026-04-03 20:44:58 [scrapy.core.engine] INFO: Spider opened
+2026-04-03 20:44:58 [scrapy.extensions.logstats] INFO: Crawled 0 pages (at 0 pages/min), scraped 0 items (at 0 items/min)
+2026-04-03 20:44:58 [douban] INFO: Downloader middleware opened
+2026-04-03 20:45:09 [douban] INFO: 当前页找到 0 部电影
+2026-04-03 20:45:09 [douban] INFO: 当前页找到 0 部电影
+2026-04-03 20:45:11 [douban] INFO: 当前页找到 0 部电影
+2026-04-03 20:45:13 [douban] INFO: 当前页找到 0 部电影
+2026-04-03 20:45:15 [douban] INFO: 当前页找到 0 部电影
+2026-04-03 20:45:15 [scrapy.core.engine] INFO: Closing spider (finished)
+2026-04-03 20:45:15 [tutorial.pipelines] INFO: 数据库连接已关闭
+2026-04-03 20:45:15 [scrapy.statscollectors] INFO: Dumping Scrapy stats:
+{'downloader/request_bytes': 2064,
+ 'downloader/request_count': 5,
+ 'downloader/request_method_count/GET': 5,
+ 'downloader/response_bytes': 49930,
+ 'downloader/response_count': 5,
+ 'downloader/response_status_count/200': 5,
+ 'elapsed_time_seconds': 16.75659,
+ 'finish_reason': 'finished',
+ 'finish_time': datetime.datetime(2026, 4, 3, 12, 45, 15, 48633, tzinfo=datetime.timezone.utc),
+ 'httpcompression/response_bytes': 47210,
+ 'httpcompression/response_count': 5,
+ 'log_count/INFO': 16,
+ 'log_count/WARNING': 2,
+ 'response_received_count': 5,
+ 'scheduler/dequeued': 5,
+ 'scheduler/dequeued/memory': 5,
+ 'scheduler/enqueued': 5,
+ 'scheduler/enqueued/memory': 5,
+ 'start_time': datetime.datetime(2026, 4, 3, 12, 44, 58, 292043, tzinfo=datetime.timezone.utc)}
+2026-04-03 20:45:15 [scrapy.core.engine] INFO: Spider closed (finished)
+2026-04-03 20:48:18 [scrapy.utils.log] INFO: Scrapy 2.11.2 started (bot: tutorial)
+2026-04-03 20:48:18 [scrapy.utils.log] INFO: Versions: lxml 6.0.2.0, libxml2 2.11.9, cssselect 1.2.0, parsel 1.9.1, w3lib 2.2.1, Twisted 25.5.0, Python 3.8.10 (tags/v3.8.10:3d8993a, May  3 2021, 11:48:03) [MSC v.1928 64 bit (AMD64)], pyOpenSSL 26.0.0 (OpenSSL 3.5.5 27 Jan 2026), cryptography 46.0.6, Platform Windows-10-10.0.22631-SP0
+2026-04-03 20:48:18 [scrapy.addons] INFO: Enabled addons:
+[]
+2026-04-03 20:48:18 [py.warnings] WARNING: c:\users\whk\appdata\local\programs\python\python38\lib\site-packages\scrapy\utils\request.py:254: ScrapyDeprecationWarning: '2.6' is a deprecated value for the 'REQUEST_FINGERPRINTER_IMPLEMENTATION' setting.
+
+It is also the default value. In other words, it is normal to get this warning if you have not defined a value for the 'REQUEST_FINGERPRINTER_IMPLEMENTATION' setting. This is so for backward compatibility reasons, but it will change in a future version of Scrapy.
+
+See the documentation of the 'REQUEST_FINGERPRINTER_IMPLEMENTATION' setting for information on how to handle this deprecation.
+  return cls(crawler)
+
+2026-04-03 20:48:18 [scrapy.middleware] INFO: Enabled extensions:
+['scrapy.extensions.corestats.CoreStats',
+ 'scrapy.extensions.feedexport.FeedExporter',
+ 'scrapy.extensions.logstats.LogStats']
+2026-04-03 20:48:18 [scrapy.crawler] INFO: Overridden settings:
+{'BOT_NAME': 'tutorial',
+ 'CONCURRENT_REQUESTS': 1,
+ 'CONCURRENT_REQUESTS_PER_DOMAIN': 1,
+ 'CONCURRENT_REQUESTS_PER_IP': 1,
+ 'COOKIES_ENABLED': False,
+ 'DOWNLOAD_DELAY': 2,
+ 'LOG_FILE': 'C:/Users/whk/Downloads/Movie_Recommend-master/tutorial/spider.log',
+ 'LOG_LEVEL': 'INFO',
+ 'MEMUSAGE_ENABLED': False,
+ 'NEWSPIDER_MODULE': 'tutorial.spiders',
+ 'RETRY_HTTP_CODES': [403, 429, 500, 502, 503, 504],
+ 'RETRY_TIMES': 3,
+ 'SPIDER_MODULES': ['tutorial.spiders'],
+ 'TELNETCONSOLE_ENABLED': False}
+2026-04-03 20:48:18 [scrapy.middleware] INFO: Enabled downloader middlewares:
+['scrapy.downloadermiddlewares.httpproxy.HttpProxyMiddleware',
+ 'scrapy.downloadermiddlewares.offsite.OffsiteMiddleware',
+ 'scrapy.downloadermiddlewares.httpauth.HttpAuthMiddleware',
+ 'scrapy.downloadermiddlewares.downloadtimeout.DownloadTimeoutMiddleware',
+ 'scrapy.downloadermiddlewares.defaultheaders.DefaultHeadersMiddleware',
+ 'scrapy.downloadermiddlewares.useragent.UserAgentMiddleware',
+ 'tutorial.middlewares.TutorialDownloaderMiddleware',
+ 'scrapy.downloadermiddlewares.retry.RetryMiddleware',
+ 'scrapy.downloadermiddlewares.redirect.MetaRefreshMiddleware',
+ 'scrapy.downloadermiddlewares.httpcompression.HttpCompressionMiddleware',
+ 'scrapy.downloadermiddlewares.redirect.RedirectMiddleware',
+ 'scrapy.downloadermiddlewares.stats.DownloaderStats']
+2026-04-03 20:48:18 [scrapy.middleware] INFO: Enabled spider middlewares:
+['scrapy.spidermiddlewares.httperror.HttpErrorMiddleware',
+ 'scrapy.spidermiddlewares.referer.RefererMiddleware',
+ 'scrapy.spidermiddlewares.urllength.UrlLengthMiddleware',
+ 'scrapy.spidermiddlewares.depth.DepthMiddleware']
+2026-04-03 20:48:18 [py.warnings] WARNING: c:\users\whk\appdata\local\programs\python\python38\lib\site-packages\scrapy\pipelines\media.py:148: ScrapyDeprecationWarning: file_path(self, request, response=None, info=None) is deprecated, please use file_path(self, request, response=None, info=None, *, item=None)
+  self._check_signature(func)
+
+2026-04-03 20:48:18 [tutorial.pipelines] INFO: 数据库连接成功
+2026-04-03 20:48:18 [scrapy.middleware] INFO: Enabled item pipelines:
+['tutorial.pipelines.CustomImagePipeline',
+ 'tutorial.pipelines.TutorialPipeline']
+2026-04-03 20:48:18 [scrapy.core.engine] INFO: Spider opened
+2026-04-03 20:48:18 [scrapy.extensions.logstats] INFO: Crawled 0 pages (at 0 pages/min), scraped 0 items (at 0 items/min)
+2026-04-03 20:48:18 [douban] INFO: Downloader middleware opened
+2026-04-03 20:48:29 [douban] INFO: 当前页找到 0 部电影
+2026-04-03 20:48:30 [douban] INFO: 当前页找到 0 部电影
+2026-04-03 20:48:31 [douban] INFO: 当前页找到 0 部电影
+2026-04-03 20:48:34 [douban] INFO: 当前页找到 0 部电影
+2026-04-03 20:48:36 [douban] INFO: 当前页找到 0 部电影
+2026-04-03 20:48:36 [scrapy.core.engine] INFO: Closing spider (finished)
+2026-04-03 20:48:36 [tutorial.pipelines] INFO: 数据库连接已关闭
+2026-04-03 20:48:36 [scrapy.extensions.feedexport] INFO: Stored json feed (0 items) in: test_output.json
+2026-04-03 20:48:36 [scrapy.statscollectors] INFO: Dumping Scrapy stats:
+{'downloader/request_bytes': 2022,
+ 'downloader/request_count': 5,
+ 'downloader/request_method_count/GET': 5,
+ 'downloader/response_bytes': 50309,
+ 'downloader/response_count': 5,
+ 'downloader/response_status_count/200': 5,
+ 'elapsed_time_seconds': 18.084007,
+ 'feedexport/success_count/FileFeedStorage': 1,
+ 'finish_reason': 'finished',
+ 'finish_time': datetime.datetime(2026, 4, 3, 12, 48, 36, 479268, tzinfo=datetime.timezone.utc),
+ 'httpcompression/response_bytes': 47589,
+ 'httpcompression/response_count': 5,
+ 'log_count/INFO': 17,
+ 'log_count/WARNING': 2,
+ 'response_received_count': 5,
+ 'scheduler/dequeued': 5,
+ 'scheduler/dequeued/memory': 5,
+ 'scheduler/enqueued': 5,
+ 'scheduler/enqueued/memory': 5,
+ 'start_time': datetime.datetime(2026, 4, 3, 12, 48, 18, 395261, tzinfo=datetime.timezone.utc)}
+2026-04-03 20:48:36 [scrapy.core.engine] INFO: Spider closed (finished)
+2026-04-03 20:49:17 [scrapy.utils.log] INFO: Scrapy 2.11.2 started (bot: tutorial)
+2026-04-03 20:49:17 [scrapy.utils.log] INFO: Versions: lxml 6.0.2.0, libxml2 2.11.9, cssselect 1.2.0, parsel 1.9.1, w3lib 2.2.1, Twisted 25.5.0, Python 3.8.10 (tags/v3.8.10:3d8993a, May  3 2021, 11:48:03) [MSC v.1928 64 bit (AMD64)], pyOpenSSL 26.0.0 (OpenSSL 3.5.5 27 Jan 2026), cryptography 46.0.6, Platform Windows-10-10.0.22631-SP0
+2026-04-03 20:49:17 [scrapy.addons] INFO: Enabled addons:
+[]
+2026-04-03 20:49:17 [py.warnings] WARNING: c:\users\whk\appdata\local\programs\python\python38\lib\site-packages\scrapy\utils\request.py:254: ScrapyDeprecationWarning: '2.6' is a deprecated value for the 'REQUEST_FINGERPRINTER_IMPLEMENTATION' setting.
+
+It is also the default value. In other words, it is normal to get this warning if you have not defined a value for the 'REQUEST_FINGERPRINTER_IMPLEMENTATION' setting. This is so for backward compatibility reasons, but it will change in a future version of Scrapy.
+
+See the documentation of the 'REQUEST_FINGERPRINTER_IMPLEMENTATION' setting for information on how to handle this deprecation.
+  return cls(crawler)
+
+2026-04-03 20:49:17 [scrapy.middleware] INFO: Enabled extensions:
+['scrapy.extensions.corestats.CoreStats']
+2026-04-03 20:49:17 [scrapy.crawler] INFO: Overridden settings:
+{'BOT_NAME': 'tutorial',
+ 'CONCURRENT_REQUESTS': 1,
+ 'CONCURRENT_REQUESTS_PER_DOMAIN': 1,
+ 'CONCURRENT_REQUESTS_PER_IP': 1,
+ 'COOKIES_ENABLED': False,
+ 'DOWNLOAD_DELAY': 2,
+ 'DUPEFILTER_CLASS': 'scrapy.dupefilters.BaseDupeFilter',
+ 'LOGSTATS_INTERVAL': 0,
+ 'LOG_FILE': 'C:/Users/whk/Downloads/Movie_Recommend-master/tutorial/spider.log',
+ 'LOG_LEVEL': 'INFO',
+ 'MEMUSAGE_ENABLED': False,
+ 'NEWSPIDER_MODULE': 'tutorial.spiders',
+ 'RETRY_HTTP_CODES': [403, 429, 500, 502, 503, 504],
+ 'RETRY_TIMES': 3,
+ 'SPIDER_MODULES': ['tutorial.spiders'],
+ 'TELNETCONSOLE_ENABLED': False}
+2026-04-03 20:49:17 [scrapy.middleware] INFO: Enabled downloader middlewares:
+['scrapy.downloadermiddlewares.httpproxy.HttpProxyMiddleware',
+ 'scrapy.downloadermiddlewares.offsite.OffsiteMiddleware',
+ 'scrapy.downloadermiddlewares.httpauth.HttpAuthMiddleware',
+ 'scrapy.downloadermiddlewares.downloadtimeout.DownloadTimeoutMiddleware',
+ 'scrapy.downloadermiddlewares.defaultheaders.DefaultHeadersMiddleware',
+ 'scrapy.downloadermiddlewares.useragent.UserAgentMiddleware',
+ 'tutorial.middlewares.TutorialDownloaderMiddleware',
+ 'scrapy.downloadermiddlewares.retry.RetryMiddleware',
+ 'scrapy.downloadermiddlewares.redirect.MetaRefreshMiddleware',
+ 'scrapy.downloadermiddlewares.httpcompression.HttpCompressionMiddleware',
+ 'scrapy.downloadermiddlewares.redirect.RedirectMiddleware',
+ 'scrapy.downloadermiddlewares.stats.DownloaderStats']
+2026-04-03 20:49:17 [scrapy.middleware] INFO: Enabled spider middlewares:
+['scrapy.spidermiddlewares.httperror.HttpErrorMiddleware',
+ 'scrapy.spidermiddlewares.referer.RefererMiddleware',
+ 'scrapy.spidermiddlewares.urllength.UrlLengthMiddleware',
+ 'scrapy.spidermiddlewares.depth.DepthMiddleware']
+2026-04-03 20:49:17 [py.warnings] WARNING: c:\users\whk\appdata\local\programs\python\python38\lib\site-packages\scrapy\pipelines\media.py:148: ScrapyDeprecationWarning: file_path(self, request, response=None, info=None) is deprecated, please use file_path(self, request, response=None, info=None, *, item=None)
+  self._check_signature(func)
+
+2026-04-03 20:49:17 [tutorial.pipelines] INFO: 数据库连接成功
+2026-04-03 20:49:17 [scrapy.middleware] INFO: Enabled item pipelines:
+['tutorial.pipelines.CustomImagePipeline',
+ 'tutorial.pipelines.TutorialPipeline']
+2026-04-03 20:49:17 [scrapy.core.engine] INFO: Spider opened
+2026-04-03 20:49:17 [douban] INFO: Downloader middleware opened
+2026-04-03 20:52:32 [scrapy.utils.log] INFO: Scrapy 2.11.2 started (bot: tutorial)
+2026-04-03 20:52:32 [scrapy.utils.log] INFO: Versions: lxml 6.0.2.0, libxml2 2.11.9, cssselect 1.2.0, parsel 1.9.1, w3lib 2.2.1, Twisted 25.5.0, Python 3.8.10 (tags/v3.8.10:3d8993a, May  3 2021, 11:48:03) [MSC v.1928 64 bit (AMD64)], pyOpenSSL 26.0.0 (OpenSSL 3.5.5 27 Jan 2026), cryptography 46.0.6, Platform Windows-10-10.0.22631-SP0
+2026-04-03 20:52:32 [scrapy.addons] INFO: Enabled addons:
+[]
+2026-04-03 20:52:32 [py.warnings] WARNING: c:\users\whk\appdata\local\programs\python\python38\lib\site-packages\scrapy\utils\request.py:254: ScrapyDeprecationWarning: '2.6' is a deprecated value for the 'REQUEST_FINGERPRINTER_IMPLEMENTATION' setting.
+
+It is also the default value. In other words, it is normal to get this warning if you have not defined a value for the 'REQUEST_FINGERPRINTER_IMPLEMENTATION' setting. This is so for backward compatibility reasons, but it will change in a future version of Scrapy.
+
+See the documentation of the 'REQUEST_FINGERPRINTER_IMPLEMENTATION' setting for information on how to handle this deprecation.
+  return cls(crawler)
+
+2026-04-03 20:52:33 [scrapy.middleware] INFO: Enabled extensions:
+['scrapy.extensions.corestats.CoreStats', 'scrapy.extensions.logstats.LogStats']
+2026-04-03 20:52:33 [scrapy.crawler] INFO: Overridden settings:
+{'BOT_NAME': 'tutorial',
+ 'CONCURRENT_REQUESTS': 1,
+ 'CONCURRENT_REQUESTS_PER_DOMAIN': 1,
+ 'CONCURRENT_REQUESTS_PER_IP': 1,
+ 'COOKIES_ENABLED': False,
+ 'DOWNLOAD_DELAY': 2,
+ 'LOG_FILE': 'C:/Users/whk/Downloads/Movie_Recommend-master/tutorial/spider.log',
+ 'LOG_LEVEL': 'INFO',
+ 'MEMUSAGE_ENABLED': False,
+ 'NEWSPIDER_MODULE': 'tutorial.spiders',
+ 'RETRY_HTTP_CODES': [403, 429, 500, 502, 503, 504],
+ 'RETRY_TIMES': 3,
+ 'SPIDER_MODULES': ['tutorial.spiders'],
+ 'TELNETCONSOLE_ENABLED': False}
+2026-04-03 20:52:33 [scrapy.middleware] INFO: Enabled downloader middlewares:
+['scrapy.downloadermiddlewares.httpproxy.HttpProxyMiddleware',
+ 'scrapy.downloadermiddlewares.offsite.OffsiteMiddleware',
+ 'scrapy.downloadermiddlewares.httpauth.HttpAuthMiddleware',
+ 'scrapy.downloadermiddlewares.downloadtimeout.DownloadTimeoutMiddleware',
+ 'scrapy.downloadermiddlewares.defaultheaders.DefaultHeadersMiddleware',
+ 'scrapy.downloadermiddlewares.useragent.UserAgentMiddleware',
+ 'tutorial.middlewares.TutorialDownloaderMiddleware',
+ 'scrapy.downloadermiddlewares.retry.RetryMiddleware',
+ 'scrapy.downloadermiddlewares.redirect.MetaRefreshMiddleware',
+ 'scrapy.downloadermiddlewares.httpcompression.HttpCompressionMiddleware',
+ 'scrapy.downloadermiddlewares.redirect.RedirectMiddleware',
+ 'scrapy.downloadermiddlewares.stats.DownloaderStats']
+2026-04-03 20:52:33 [scrapy.middleware] INFO: Enabled spider middlewares:
+['scrapy.spidermiddlewares.httperror.HttpErrorMiddleware',
+ 'scrapy.spidermiddlewares.referer.RefererMiddleware',
+ 'scrapy.spidermiddlewares.urllength.UrlLengthMiddleware',
+ 'scrapy.spidermiddlewares.depth.DepthMiddleware']
+2026-04-03 20:52:33 [py.warnings] WARNING: c:\users\whk\appdata\local\programs\python\python38\lib\site-packages\scrapy\pipelines\media.py:148: ScrapyDeprecationWarning: file_path(self, request, response=None, info=None) is deprecated, please use file_path(self, request, response=None, info=None, *, item=None)
+  self._check_signature(func)
+
+2026-04-03 20:52:33 [tutorial.pipelines] INFO: 数据库连接成功
+2026-04-03 20:52:33 [scrapy.middleware] INFO: Enabled item pipelines:
+['tutorial.pipelines.CustomImagePipeline',
+ 'tutorial.pipelines.TutorialPipeline']
+2026-04-03 20:52:33 [scrapy.core.engine] INFO: Spider opened
+2026-04-03 20:52:33 [scrapy.extensions.logstats] INFO: Crawled 0 pages (at 0 pages/min), scraped 0 items (at 0 items/min)
+2026-04-03 20:52:33 [douban] INFO: Downloader middleware opened
+2026-04-03 20:52:34 [douban] ERROR: 解析 API 失败：'utf-8' codec can't decode bytes in position 0-1: invalid continuation byte
+2026-04-03 20:52:35 [douban] ERROR: 解析 API 失败：'utf-8' codec can't decode byte 0xab in position 1: invalid start byte
+2026-04-03 20:52:35 [douban] ERROR: 解析 API 失败：'utf-8' codec can't decode byte 0xf1 in position 0: invalid continuation byte
+2026-04-03 20:52:35 [scrapy.core.engine] INFO: Closing spider (finished)
+2026-04-03 20:52:35 [tutorial.pipelines] INFO: 数据库连接已关闭
+2026-04-03 20:52:35 [scrapy.statscollectors] INFO: Dumping Scrapy stats:
+{'downloader/request_bytes': 1504,
+ 'downloader/request_count': 3,
+ 'downloader/request_method_count/GET': 3,
+ 'downloader/response_bytes': 28289,
+ 'downloader/response_count': 3,
+ 'downloader/response_status_count/200': 3,
+ 'elapsed_time_seconds': 2.707374,
+ 'finish_reason': 'finished',
+ 'finish_time': datetime.datetime(2026, 4, 3, 12, 52, 35, 875797, tzinfo=datetime.timezone.utc),
+ 'httpcompression/response_bytes': 26525,
+ 'httpcompression/response_count': 3,
+ 'log_count/ERROR': 3,
+ 'log_count/INFO': 11,
+ 'log_count/WARNING': 2,
+ 'response_received_count': 3,
+ 'scheduler/dequeued': 3,
+ 'scheduler/dequeued/memory': 3,
+ 'scheduler/enqueued': 3,
+ 'scheduler/enqueued/memory': 3,
+ 'start_time': datetime.datetime(2026, 4, 3, 12, 52, 33, 168423, tzinfo=datetime.timezone.utc)}
+2026-04-03 20:52:35 [scrapy.core.engine] INFO: Spider closed (finished)

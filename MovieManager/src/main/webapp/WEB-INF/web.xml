@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ================================================
+  Web 应用部署描述符
+  ================================================
+  功能：
+  - 配置 Spring 容器监听器
+  - 配置 Spring MVC 前端控制器
+  - 配置字符编码过滤器
+  - 配置 Shiro 安全过滤器
+
+  @author whk
+  ================================================
+-->
+<web-app
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xmlns="http://java.sun.com/xml/ns/javaee"
+        xsi:schemaLocation="http://java.sun.com/xml/ns/javaee http://java.sun.com/xml/ns/javaee/web-app_2_5.xsd"
+        id="WebApp_ID" version="2.5">
+
+  <!-- ========== 应用显示名称 ========== -->
+  <display-name>Archetype Created Web Application</display-name>
+
+  <!-- ========== 默认欢迎页面列表 ========== -->
+  <welcome-file-list>
+    <welcome-file>index.html</welcome-file>
+    <welcome-file>index.htm</welcome-file>
+    <welcome-file>index.jsp</welcome-file>
+    <welcome-file>default.html</welcome-file>
+    <welcome-file>default.htm</welcome-file>
+    <welcome-file>default.jsp</welcome-file>
+  </welcome-file-list>
+
+  <!-- ========== 加载 Spring 根容器 ========== -->
+  <!-- 通过 context-param 指定 Spring 配置文件位置 -->
+  <context-param>
+    <param-name>contextConfigLocation</param-name>
+    <param-value>classpath:spring/applicationContext-*.xml</param-value>
+  </context-param>
+
+  <!-- Spring 上下文监听器：启动时创建 Spring 容器 -->
+  <listener>
+    <listener-class>org.springframework.web.context.ContextLoaderListener</listener-class>
+  </listener>
+
+  <!-- ========== Spring MVC 前端控制器 ========== -->
+  <servlet>
+    <servlet-name>springmvc</servlet-name>
+    <servlet-class>org.springframework.web.servlet.DispatcherServlet</servlet-class>
+    <!--
+      配置 Spring MVC 配置文件路径
+      如果不配置 contextConfigLocation，默认加载 /WEB-INF/servlet名称-servlet.xml
+    -->
+    <init-param>
+      <param-name>contextConfigLocation</param-name>
+      <param-value>classpath:spring/springmvc.xml</param-value>
+    </init-param>
+  </servlet>
+
+  <!--
+    Servlet 映射配置
+    第一种：*.action - 只有 .action 结尾的请求由 DispatcherServlet 处理
+    第二种：/ - 所有请求都由 DispatcherServlet 处理（RESTful 风格，需要配置静态资源放行）
+    第三种：/* - 错误配置，会导致 JSP 无法解析
+  -->
+  <servlet-mapping>
+    <servlet-name>springmvc</servlet-name>
+    <!-- 使用 RESTful 风格的 URL -->
+    <url-pattern>/</url-pattern>
+  </servlet-mapping>
+
+  <!-- ========== POST 请求乱码过滤器 ========== -->
+  <filter>
+    <filter-name>CharacterEncodingFilter</filter-name>
+    <filter-class>org.springframework.web.filter.CharacterEncodingFilter</filter-class>
+    <init-param>
+      <param-name>encoding</param-name>
+      <param-value>utf-8</param-value>
+    </init-param>
+  </filter>
+
+  <filter-mapping>
+    <filter-name>CharacterEncodingFilter</filter-name>
+    <url-pattern>/*</url-pattern>
+  </filter-mapping>
+
+  <!-- ========== Shiro 安全过滤器 ========== -->
+  <filter>
+    <filter-name>shiroFilter</filter-name>
+    <filter-class>org.springframework.web.filter.DelegatingFilterProxy</filter-class>
+    <!-- 设置 true 由 Servlet 容器控制 Filter 的生命周期 -->
+    <init-param>
+      <param-name>targetFilterLifecycle</param-name>
+      <param-value>true</param-value>
+    </init-param>
+  </filter>
+
+  <filter-mapping>
+    <filter-name>shiroFilter</filter-name>
+    <url-pattern>/*</url-pattern>
+  </filter-mapping>
+  <!-- Shiro 安全过滤器结束 -->
+
+</web-app>

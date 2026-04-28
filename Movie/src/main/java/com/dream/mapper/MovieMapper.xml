@@ -1,0 +1,472 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.dream.mapper.MovieMapper" >
+  <resultMap id="BaseResultMap" type="com.dream.po.Movie" >
+    <id column="movieid" property="movieid" jdbcType="INTEGER" />
+    <result column="moviename" property="moviename" jdbcType="VARCHAR" />
+    <result column="releasedate" property="showyear" jdbcType="DATE" />
+    <result column="videodisplay" property="nation" jdbcType="VARCHAR" />
+    <result column="directors" property="director" jdbcType="VARCHAR" />
+    <result column="actors" property="leadactors" jdbcType="VARCHAR" />
+    <result column="plotsummary" property="description" jdbcType="VARCHAR" />
+    <result column="imageurl" property="picture" jdbcType="VARCHAR" />
+    <result column="averagerating" property="averating" jdbcType="DOUBLE" />
+    <result column="numrating" property="numrating" jdbcType="INTEGER" />
+    <result column="category" property="typelist" jdbcType="VARCHAR" />
+    <result column="posterpath" property="backpost" jdbcType="VARCHAR" />
+    <result column="bilibili_vid" property="bilibiliVid" jdbcType="VARCHAR" />
+  </resultMap>
+  <sql id="Example_Where_Clause" >
+    <where >
+      <foreach collection="oredCriteria" item="criteria" separator="or" >
+        <if test="criteria.valid" >
+          <trim prefix="(" suffix=")" prefixOverrides="and" >
+            <foreach collection="criteria.criteria" item="criterion" >
+              <choose >
+                <when test="criterion.noValue" >
+                  and ${criterion.condition}
+                </when>
+                <when test="criterion.singleValue" >
+                  and ${criterion.condition} #{criterion.value}
+                </when>
+                <when test="criterion.betweenValue" >
+                  and ${criterion.condition} #{criterion.value} and #{criterion.secondValue}
+                </when>
+                <when test="criterion.listValue" >
+                  and ${criterion.condition}
+                  <foreach collection="criterion.value" item="listItem" open="(" close=")" separator="," >
+                    #{listItem}
+                  </foreach>
+                </when>
+              </choose>
+            </foreach>
+          </trim>
+        </if>
+      </foreach>
+    </where>
+  </sql>
+  <sql id="Update_By_Example_Where_Clause" >
+    <where >
+      <foreach collection="example.oredCriteria" item="criteria" separator="or" >
+        <if test="criteria.valid" >
+          <trim prefix="(" suffix=")" prefixOverrides="and" >
+            <foreach collection="criteria.criteria" item="criterion" >
+              <choose >
+                <when test="criterion.noValue" >
+                  and ${criterion.condition}
+                </when>
+                <when test="criterion.singleValue" >
+                  and ${criterion.condition} #{criterion.value}
+                </when>
+                <when test="criterion.betweenValue" >
+                  and ${criterion.condition} #{criterion.value} and #{criterion.secondValue}
+                </when>
+                <when test="criterion.listValue" >
+                  and ${criterion.condition}
+                  <foreach collection="criterion.value" item="listItem" open="(" close=")" separator="," >
+                    #{listItem}
+                  </foreach>
+                </when>
+              </choose>
+            </foreach>
+          </trim>
+        </if>
+      </foreach>
+    </where>
+  </sql>
+  <sql id="Base_Column_List" >
+    movieid, moviename, releasedate, videodisplay, imdbnumber, category, numrating, averagerating, url, description, imageurl, directors, actors, posterpath, plotsummary, bilibili_vid
+  </sql>
+  <select id="selectByExample" resultMap="BaseResultMap" parameterType="com.dream.po.MovieExample" >
+    select
+    <if test="distinct" >
+      distinct
+    </if>
+    <include refid="Base_Column_List" />
+    from movie LIMIT 20
+    <if test="_parameter != null" >
+      <include refid="Example_Where_Clause" />
+    </if>
+    <if test="orderByClause != null" >
+      order by ${orderByClause}
+    </if>
+  </select>
+  <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.Integer" >
+    select
+    <include refid="Base_Column_List" />
+    from movie
+    where movieid = #{movieid,jdbcType=INTEGER}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer" >
+    delete from movie
+    where movieid = #{movieid,jdbcType=INTEGER}
+  </delete>
+  <delete id="deleteByExample" parameterType="com.dream.po.MovieExample" >
+    delete from movie
+    <if test="_parameter != null" >
+      <include refid="Example_Where_Clause" />
+    </if>
+  </delete>
+  <insert id="insert" parameterType="com.dream.po.Movie" >
+    insert into movie (movieid, moviename, releasedate,
+      videodisplay, imdbnumber, category,
+      numrating, averagerating, url, description, imageurl, directors, actors, posterpath, plotsummary)
+    values (#{movieid,jdbcType=INTEGER}, #{moviename,jdbcType=VARCHAR}, #{showyear,jdbcType=DATE},
+      #{nation,jdbcType=VARCHAR}, #{imdbnumber,jdbcType=VARCHAR}, #{typelist,jdbcType=VARCHAR},
+      #{numrating,jdbcType=INTEGER}, #{averating,jdbcType=DOUBLE}, #{url,jdbcType=VARCHAR}, #{description,jdbcType=VARCHAR}, #{picture,jdbcType=VARCHAR}, #{director,jdbcType=VARCHAR}, #{leadactors,jdbcType=VARCHAR}, #{backpost,jdbcType=VARCHAR}, #{plotsummary,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.dream.po.Movie" >
+    insert into movie
+    <trim prefix="(" suffix=")" suffixOverrides="," >
+      <if test="movieid != null" >
+        movieid,
+      </if>
+      <if test="moviename != null" >
+        moviename,
+      </if>
+      <if test="showyear != null" >
+        releasedate,
+      </if>
+      <if test="nation != null" >
+        videodisplay,
+      </if>
+      <if test="imdbnumber != null" >
+        imdbnumber,
+      </if>
+      <if test="typelist != null" >
+        category,
+      </if>
+      <if test="numrating != null" >
+        numrating,
+      </if>
+      <if test="averating != null" >
+        averagerating,
+      </if>
+      <if test="url != null" >
+        url,
+      </if>
+      <if test="description != null" >
+        description,
+      </if>
+      <if test="picture != null" >
+        imageurl,
+      </if>
+      <if test="director != null" >
+        directors,
+      </if>
+      <if test="leadactors != null" >
+        actors,
+      </if>
+      <if test="backpost != null" >
+        posterpath,
+      </if>
+      <if test="plotsummary != null" >
+        plotsummary,
+      </if>
+      <if test="bilibiliVid != null" >
+        bilibili_vid,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides="," >
+      <if test="movieid != null" >
+        #{movieid,jdbcType=INTEGER},
+      </if>
+      <if test="moviename != null" >
+        #{moviename,jdbcType=VARCHAR},
+      </if>
+      <if test="showyear != null" >
+        #{showyear,jdbcType=DATE},
+      </if>
+      <if test="nation != null" >
+        #{nation,jdbcType=VARCHAR},
+      </if>
+      <if test="imdbnumber != null" >
+        #{imdbnumber,jdbcType=VARCHAR},
+      </if>
+      <if test="typelist != null" >
+        #{typelist,jdbcType=VARCHAR},
+      </if>
+      <if test="numrating != null" >
+        #{numrating,jdbcType=INTEGER},
+      </if>
+      <if test="averating != null" >
+        #{averating,jdbcType=DOUBLE},
+      </if>
+      <if test="url != null" >
+        #{url,jdbcType=VARCHAR},
+      </if>
+      <if test="description != null" >
+        #{description,jdbcType=VARCHAR},
+      </if>
+      <if test="picture != null" >
+        #{picture,jdbcType=VARCHAR},
+      </if>
+      <if test="director != null" >
+        #{director,jdbcType=VARCHAR},
+      </if>
+      <if test="leadactors != null" >
+        #{leadactors,jdbcType=VARCHAR},
+      </if>
+      <if test="backpost != null" >
+        #{backpost,jdbcType=VARCHAR},
+      </if>
+      <if test="plotsummary != null" >
+        #{plotsummary,jdbcType=VARCHAR},
+      </if>
+      <if test="bilibiliVid != null" >
+        #{bilibiliVid,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <select id="countByExample" parameterType="com.dream.po.MovieExample" resultType="java.lang.Integer" >
+    select count(*) from movie
+    <if test="_parameter != null" >
+      <include refid="Example_Where_Clause" />
+    </if>
+  </select>
+  <update id="updateByExampleSelective" parameterType="map" >
+    update movie
+    <set >
+      <if test="record.movieid != null" >
+        movieid = #{record.movieid,jdbcType=INTEGER},
+      </if>
+      <if test="record.moviename != null" >
+        moviename = #{record.moviename,jdbcType=VARCHAR},
+      </if>
+      <if test="record.showyear != null" >
+        releasedate = #{record.showyear,jdbcType=DATE},
+      </if>
+      <if test="record.nation != null" >
+        videodisplay = #{record.nation,jdbcType=VARCHAR},
+      </if>
+      <if test="record.imdbnumber != null" >
+        imdbnumber = #{record.imdbnumber,jdbcType=VARCHAR},
+      </if>
+      <if test="record.typelist != null" >
+        category = #{record.typelist,jdbcType=VARCHAR},
+      </if>
+      <if test="record.numrating != null" >
+        numrating = #{record.numrating,jdbcType=INTEGER},
+      </if>
+      <if test="record.averating != null" >
+        averagerating = #{record.averating,jdbcType=DOUBLE},
+      </if>
+      <if test="record.url != null" >
+        url = #{record.url,jdbcType=VARCHAR},
+      </if>
+      <if test="record.description != null" >
+        description = #{record.description,jdbcType=VARCHAR},
+      </if>
+      <if test="record.picture != null" >
+        imageurl = #{record.picture,jdbcType=VARCHAR},
+      </if>
+      <if test="record.director != null" >
+        directors = #{record.director,jdbcType=VARCHAR},
+      </if>
+      <if test="record.leadactors != null" >
+        actors = #{record.leadactors,jdbcType=VARCHAR},
+      </if>
+      <if test="record.backpost != null" >
+        posterpath = #{record.backpost,jdbcType=VARCHAR},
+      </if>
+      <if test="record.plotsummary != null" >
+        plotsummary = #{record.plotsummary,jdbcType=VARCHAR},
+      </if>
+    </set>
+    <if test="_parameter != null" >
+      <include refid="Update_By_Example_Where_Clause" />
+    </if>
+  </update>
+  <update id="updateByExample" parameterType="map" >
+    update movie
+    set movieid = #{record.movieid,jdbcType=INTEGER},
+      moviename = #{record.moviename,jdbcType=VARCHAR},
+      releasedate = #{record.showyear,jdbcType=DATE},
+      videodisplay = #{record.nation,jdbcType=VARCHAR},
+      imdbnumber = #{record.imdbnumber,jdbcType=VARCHAR},
+      category = #{record.typelist,jdbcType=VARCHAR},
+      numrating = #{record.numrating,jdbcType=INTEGER},
+      averagerating = #{record.averating,jdbcType=DOUBLE},
+      url = #{record.url,jdbcType=VARCHAR},
+      description = #{record.description,jdbcType=VARCHAR},
+      imageurl = #{record.picture,jdbcType=VARCHAR},
+      directors = #{record.director,jdbcType=VARCHAR},
+      actors = #{record.leadactors,jdbcType=VARCHAR},
+      posterpath = #{record.backpost,jdbcType=VARCHAR},
+      plotsummary = #{record.plotsummary,jdbcType=VARCHAR}
+    <if test="_parameter != null" >
+      <include refid="Update_By_Example_Where_Clause" />
+    </if>
+  </update>
+  <update id="updateByPrimaryKeySelective" parameterType="com.dream.po.Movie" >
+    update movie
+    <set >
+      <if test="moviename != null" >
+        moviename = #{moviename,jdbcType=VARCHAR},
+      </if>
+      <if test="showyear != null" >
+        releasedate = #{showyear,jdbcType=DATE},
+      </if>
+      <if test="nation != null" >
+        videodisplay = #{nation,jdbcType=VARCHAR},
+      </if>
+      <if test="imdbnumber != null" >
+        imdbnumber = #{imdbnumber,jdbcType=VARCHAR},
+      </if>
+      <if test="typelist != null" >
+        category = #{typelist,jdbcType=VARCHAR},
+      </if>
+      <if test="numrating != null" >
+        numrating = #{numrating,jdbcType=INTEGER},
+      </if>
+      <if test="averating != null" >
+        averagerating = #{averating,jdbcType=DOUBLE},
+      </if>
+      <if test="url != null" >
+        url = #{url,jdbcType=VARCHAR},
+      </if>
+      <if test="description != null" >
+        description = #{description,jdbcType=VARCHAR},
+      </if>
+      <if test="picture != null" >
+        imageurl = #{picture,jdbcType=VARCHAR},
+      </if>
+      <if test="director != null" >
+        directors = #{director,jdbcType=VARCHAR},
+      </if>
+      <if test="leadactors != null" >
+        actors = #{leadactors,jdbcType=VARCHAR},
+      </if>
+      <if test="backpost != null" >
+        posterpath = #{backpost,jdbcType=VARCHAR},
+      </if>
+      <if test="plotsummary != null" >
+        plotsummary = #{plotsummary,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where movieid = #{movieid,jdbcType=INTEGER}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.dream.po.Movie" >
+    update movie
+    set moviename = #{moviename,jdbcType=VARCHAR},
+      releasedate = #{showyear,jdbcType=DATE},
+      videodisplay = #{nation,jdbcType=VARCHAR},
+      imdbnumber = #{imdbnumber,jdbcType=VARCHAR},
+      category = #{typelist,jdbcType=VARCHAR},
+      numrating = #{numrating,jdbcType=INTEGER},
+      averagerating = #{averating,jdbcType=DOUBLE},
+      url = #{url,jdbcType=VARCHAR},
+      description = #{description,jdbcType=VARCHAR},
+      imageurl = #{picture,jdbcType=VARCHAR},
+      directors = #{director,jdbcType=VARCHAR},
+      actors = #{leadactors,jdbcType=VARCHAR},
+      posterpath = #{backpost,jdbcType=VARCHAR},
+      plotsummary = #{plotsummary,jdbcType=VARCHAR},
+      bilibili_vid = #{bilibiliVid,jdbcType=VARCHAR}
+    where movieid = #{movieid,jdbcType=INTEGER}
+  </update>
+  <select id="selectBycategory" parameterType="com.dream.po.Selectquery" resultMap="BaseResultMap">
+    <if test="categoryId == 0">
+      select * from movie
+      <where>
+        <if test="keyword != null and keyword != ''">
+          and typelist like concat('%', #{keyword}, '%')
+        </if>
+        <if test="minRating != null">
+          and averagerating &gt;= #{minRating,jdbcType=DOUBLE}
+        </if>
+        <if test="maxRating != null">
+          and averagerating &lt;= #{maxRating,jdbcType=DOUBLE}
+        </if>
+        <if test="region != null and region != ''">
+          and videodisplay like concat('%', #{region}, '%')
+        </if>
+        <if test="year != null">
+          and year(releasedate) = #{year,jdbcType=INTEGER}
+        </if>
+      </where>
+      order by
+      <choose>
+        <when test="sortField != null and sortField != ''">
+          ${sortField}
+          <if test="sortDirection != null and sortDirection != ''">
+            ${sortDirection}
+          </if>
+          <if test="sortDirection == null or sortDirection == ''">
+            desc
+          </if>
+        </when>
+        <otherwise>
+          numrating desc
+        </otherwise>
+      </choose>
+      <if test="page != null and pageSize != null">
+        LIMIT #{pageSize,jdbcType=INTEGER} OFFSET #{page,jdbcType=INTEGER}
+      </if>
+      <if test="limit != null">
+        LIMIT #{limit,jdbcType=INTEGER}
+      </if>
+    </if>
+    <if test="categoryId != 0">
+      select * from movie m, moviecategory mc where m.movieid=mc.movieid and mc.categoryid = #{categoryId,jdbcType=INTEGER}
+      <where>
+        <if test="keyword != null and keyword != ''">
+          and m.moviename like concat('%', #{keyword}, '%')
+        </if>
+        <if test="minRating != null">
+          and m.averagerating &gt;= #{minRating,jdbcType=DOUBLE}
+        </if>
+        <if test="maxRating != null">
+          and m.averagerating &lt;= #{maxRating,jdbcType=DOUBLE}
+        </if>
+        <if test="region != null and region != ''">
+          and m.videodisplay like concat('%', #{region}, '%')
+        </if>
+        <if test="year != null">
+          and year(m.releasedate) = #{year,jdbcType=INTEGER}
+        </if>
+      </where>
+      order by
+      <choose>
+        <when test="sortField != null and sortField != ''">
+          m.${sortField}
+          <if test="sortDirection != null and sortDirection != ''">
+            ${sortDirection}
+          </if>
+          <if test="sortDirection == null or sortDirection == ''">
+            desc
+          </if>
+        </when>
+        <otherwise>
+          m.numrating desc
+        </otherwise>
+      </choose>
+      <if test="page != null and pageSize != null">
+        LIMIT #{pageSize,jdbcType=INTEGER} OFFSET #{page,jdbcType=INTEGER}
+      </if>
+      <if test="limit != null">
+        LIMIT #{limit,jdbcType=INTEGER}
+      </if>
+    </if>
+  </select>
+<select id="SelectTopDefaultMovie" resultMap="BaseResultMap">
+  SELECT * FROM topdefaultmovies t,movie m WHERE t.movieid=m.movieid limit #{limit}
+</select>
+
+  <select id="selectByNameLike" resultMap="BaseResultMap" parameterType="java.lang.String">
+    select
+    <include refid="Base_Column_List" />
+    from movie
+    where moviename like concat('%', #{_parameter}, '%')
+    LIMIT 10
+  </select>
+
+  <!-- 获取电影的第一个分类ID（最小的categoryid） -->
+  <select id="getFirstCategoryIdByMovieId" parameterType="java.lang.Integer" resultType="java.lang.Integer">
+    SELECT categoryid
+    FROM moviecategory
+    WHERE movieid = #{movieid}
+    ORDER BY categoryid ASC
+    LIMIT 1
+  </select>
+</mapper>

@@ -1,0 +1,33 @@
+# Python缓存
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+
+# IDE配置
+.idea/
+.vscode/
+*.iml
+
+# 编译输出
+target/
+build/
+*.class
+
+# 测试文件
+test_*.py
+tempfile_*.py
+
+# 日志文件
+*.log
+
+# 数据库配置（如果有.env文件）
+.env
+*.properties
+
+# Tomcat工作目录
+tomcat/
+
+# 其他
+.DS_Store
+Thumbs.db

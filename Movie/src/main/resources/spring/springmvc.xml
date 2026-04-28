@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:p="http://www.springframework.org/schema/p"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xmlns:mvc="http://www.springframework.org/schema/mvc"
+       xsi:schemaLocation="
+           http://www.springframework.org/schema/beans
+           http://www.springframework.org/schema/beans/spring-beans-4.0.xsd
+           http://www.springframework.org/schema/mvc
+           http://www.springframework.org/schema/mvc/spring-mvc-4.0.xsd
+           http://www.springframework.org/schema/context
+           http://www.springframework.org/schema/context/spring-context-4.0.xsd">
+
+    <!--
+      ================================================
+      Spring MVC 表现层配置
+      ================================================
+      包含：Controller扫描、静态资源映射、视图解析器
+      @author Movie System Team
+      @version 2.0
+      ================================================
+    -->
+
+    <!-- ① 扫描 Controller 层组件（@Controller注解） -->
+    <context:component-scan base-package="com.dream.controller"/>
+
+    <!-- ② 启用注解驱动（支持@RequestMapping等） -->
+    <mvc:annotation-driven/>
+
+    <!-- ③ 静态资源映射配置 -->
+    <!-- CSS/JS等前端资源 -->
+    <!-- 只保留这一行，解决所有 404！！！ -->
+    <mvc:resources location="/assets/" mapping="/assets/**"/>
+    <!-- 图片资源 -->
+    <mvc:resources location="/assets/img/movies/" mapping="/assets/img/movies/**"/>
+    <mvc:resources location="/" mapping="/**/*.jpg"/>
+    <mvc:resources location="/" mapping="/**/*.png"/>
+    <mvc:resources location="/" mapping="/**/*.gif"/>
+    <mvc:resources location="/" mapping="/**/*.jpeg"/>
+    <!-- SSL 证书验证文件 -->
+    <mvc:resources location="/" mapping="/.well-known/**"/>
+
+    <!-- ④ 配置 JSP 视图解析器 -->
+    <bean class="org.springframework.web.servlet.view.InternalResourceViewResolver">
+        <!-- JSP 文件前缀路径 -->
+        <property name="prefix" value="/WEB-INF/jsp/"/>
+        <!-- 文件后缀名 -->
+        <property name="suffix" value=".jsp"/>
+    </bean>
+
+    <!-- ====================== 我帮你加的：文件上传配置（必须有） ====================== -->
+    <bean id="multipartResolver" class="org.springframework.web.multipart.commons.CommonsMultipartResolver">
+        <property name="maxUploadSize" value="2097152"/>
+        <property name="defaultEncoding" value="UTF-8"/>
+    </bean>
+
+</beans>

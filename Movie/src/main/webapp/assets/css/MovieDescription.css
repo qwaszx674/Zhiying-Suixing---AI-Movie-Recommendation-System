@@ -1,0 +1,107 @@
+/**
+ * ================================================
+ * 电影详情页样式表
+ * ================================================
+ * 功能：
+ * - 电影操作按钮样式（喜欢、播放、评分）
+ * - 底部信息栏样式
+ * - 相关问答搜索框样式
+ *
+ * @author Movie System Team
+ * @version 2.0
+ * ================================================
+ */
+
+/* ========== 喜欢按钮悬停效果 ========== */
+a.dream:hover {
+    background-color: #000000;
+}
+
+#liked:hover {
+    border-color: #CCCCCC;
+}
+
+/* 喜欢激活状态 */
+a:hover.likedactive {
+    background-color: pink;
+    color: #ffffff;
+    outline: 0 none !important;
+}
+
+a.likedactive {
+    background-color: pink;
+    color: #ffffff;
+    outline: 0 none !important;
+}
+
+/* ========== 播放按钮样式 ========== */
+#play:hover {
+    background-color: #ffffff;
+    outline: 0 none !important;
+    color: #00b4ef;
+}
+
+/* ========== 提交评分按钮 ========== */
+#submitevalutionstar:hover {
+    outline: 0 none !important;
+    background-color: #ffffff;
+    color: #00b4ef;
+}
+
+/* ========== 页脚样式 ========== */
+.footer {
+    background-color: #000000;
+    color: #CCCCCC;
+    font-size: 12px;
+    text-align: center;
+    padding: 35px 0;
+    margin-top: 10%;
+}
+
+/* ========== 详情选项卡 ========== */
+.component-poster-detail .nav-tabs > li {
+    width: 33.33% !important;
+}
+
+/* ========== 问答搜索框样式 ========== */
+.qBox legend {
+    margin: 0 4px;
+    padding: 4px;
+    font-weight: bold;
+    white-space: nowrap;
+    border: none;
+    background: none;
+    border-radius: 25px;
+    line-height: 1;
+    vertical-align: text-top;
+    font-size: 12px;
+}
+
+.qBox legend .keyword {
+    display: inline-block;
+    max-width: 30em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    vertical-align: top;
+}
+
+.qBox a {
+    color: #333333;
+    display: block;
+    float: left;
+    min-width: 100px;
+    line-height: 30px;
+    text-align: center;
+    padding: 4px 8px;
+    margin: 4px;
+    font-size: 12px;
+    border: 1px solid;
+    opacity: 1;
+    transition-duration: 0.3s;
+}
+
+.qBox a:hover {
+    font-size: 16px;
+    color: #4b8ccb;
+    background-color: whitesmoke;
+}

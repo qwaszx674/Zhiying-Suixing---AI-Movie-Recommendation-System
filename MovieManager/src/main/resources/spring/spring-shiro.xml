@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ================================================
+  Apache Shiro 安全框架配置文件
+  ================================================
+  功能：
+  - 启用 Shiro 注解支持
+  - 配置自定义 Realm
+  - 配置安全管理器
+  - 配置 URL 拦截规则
+  - 配置登出过滤器
+
+
+  ================================================
+-->
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <!-- ========== 启用 Shiro 注解支持 ========== -->
+    <!-- 开启 AOP 代理，支持 Shiro 的权限注解 -->
+    <bean id="advisorAutoProxyCreator" class="org.springframework.aop.framework.autoproxy.DefaultAdvisorAutoProxyCreator">
+        <property name="proxyTargetClass" value="true"></property>
+    </bean>
+
+    <!-- 授权属性源 Advisor -->
+    <bean class="org.apache.shiro.spring.security.interceptor.AuthorizationAttributeSourceAdvisor"/>
+
+    <!-- ========== 注入自定义 Realm ========== -->
+    <!-- 自定义认证授权领域类 -->
+    <bean id="movieRealm" class="com.dream.common.MovieRealm"/>
+
+    <!-- ========== 配置安全管理器 ========== -->
+    <bean id="securityManager" class="org.apache.shiro.web.mgt.DefaultWebSecurityManager">
+        <property name="realm" ref="movieRealm"></property>
+    </bean>
+
+    <!-- ========== 配置 Shiro 过滤器 ========== -->
+    <bean id="shiroFilter" class="org.apache.shiro.spring.web.ShiroFilterFactoryBean">
+        <!-- 引用安全管理器 -->
+        <property name="securityManager" ref="securityManager"></property>
+
+        <!-- 登录页面 URL -->
+        <property name="loginUrl" value="/adminLogin"></property>
+
+        <!-- 登录成功后跳转页面 -->
+        <property name="successUrl" value="/movieManage"/>
+
+        <!-- 自定义过滤器配置 -->
+        <property name="filters">
+            <map>
+                <!-- 退出过滤器 -->
+                <entry key="logout" value-ref="logoutFilter" />
+            </map>
+        </property>
+
+        <!-- ========== URL 拦截规则 ========== -->
+        <property name="filterChainDefinitions" >
+            <value>
+                <!-- anon: 匿名访问（无需登录） -->
+                /adminLogin = anon
+                /login = anon
+                /assets/** = anon
+                /js/** = anon
+                /css/** = anon
+
+                <!-- roles["admin"]: 需要管理员角色 -->
+                /admin/* = roles["admin"]
+
+                <!-- authc: 需要登录认证 -->
+                /user/* = authc
+                /movie/* = authc
+
+                <!-- logout: 退出登录 -->
+                /logout = logout
+            </value>
+        </property>
+
+    </bean>
+
+    <!-- ========== 自定义退出过滤器 ========== -->
+    <bean id="logoutFilter" class="com.dream.service.SystemLogoutFilter">
+        <property name="redirectUrl" value="/adminLogin"/>
+    </bean>
+
+</beans>

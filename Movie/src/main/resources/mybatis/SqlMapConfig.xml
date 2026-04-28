@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE configuration PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-config.dtd">
+
+<!--
+  MyBatis 核心配置文件
+  用于配置全局参数、类型别名和插件等
+
+  @author Movie System Team
+  @version 2.0
+-->
+<configuration>
+
+    <!-- ==================== 类型别名配置 ==================== -->
+    <!-- 扫描指定包下的所有实体类，自动注册为首字母小写的别名 -->
+    <typeAliases>
+        <package name="com.dream.po"/>
+    </typeAliases>
+
+</configuration>

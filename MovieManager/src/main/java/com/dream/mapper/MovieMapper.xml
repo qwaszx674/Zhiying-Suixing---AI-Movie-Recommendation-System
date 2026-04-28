@@ -1,0 +1,583 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.dream.mapper.MovieMapper" >
+  <resultMap id="BaseResultMap" type="com.dream.po.Movie" >
+    <id column="movieid" property="movieid" jdbcType="INTEGER" />
+    <result column="moviename" property="moviename" jdbcType="VARCHAR" />
+    <result column="showyear" property="showyear" jdbcType="VARCHAR" />
+    <result column="nation" property="nation" jdbcType="VARCHAR" />
+    <result column="director" property="director" jdbcType="VARCHAR" />
+    <result column="leadactors" property="leadactors" jdbcType="VARCHAR" />
+    <result column="screenwriter" property="screenwriter" jdbcType="VARCHAR" />
+    <result column="picture" property="picture" jdbcType="VARCHAR" />
+    <result column="averating" property="averating" jdbcType="DOUBLE" />
+    <result column="numrating" property="numrating" jdbcType="INTEGER" />
+    <result column="description" property="description" jdbcType="VARCHAR" />
+  </resultMap>
+  <sql id="Example_Where_Clause" >
+    <where >
+      <foreach collection="oredCriteria" item="criteria" separator="or" >
+        <if test="criteria.valid" >
+          <trim prefix="(" suffix=")" prefixOverrides="and" >
+            <foreach collection="criteria.criteria" item="criterion" >
+              <choose >
+                <when test="criterion.noValue" >
+                  and ${criterion.condition}
+                </when>
+                <when test="criterion.singleValue" >
+                  and ${criterion.condition} #{criterion.value}
+                </when>
+                <when test="criterion.betweenValue" >
+                  and ${criterion.condition} #{criterion.value} and #{criterion.secondValue}
+                </when>
+                <when test="criterion.listValue" >
+                  and ${criterion.condition}
+                  <foreach collection="criterion.value" item="listItem" open="(" close=")" separator="," >
+                    #{listItem}
+                  </foreach>
+                </when>
+              </choose>
+            </foreach>
+          </trim>
+        </if>
+      </foreach>
+    </where>
+  </sql>
+  <sql id="Update_By_Example_Where_Clause" >
+    <where >
+      <foreach collection="example.oredCriteria" item="criteria" separator="or" >
+        <if test="criteria.valid" >
+          <trim prefix="(" suffix=")" prefixOverrides="and" >
+            <foreach collection="criteria.criteria" item="criterion" >
+              <choose >
+                <when test="criterion.noValue" >
+                  and ${criterion.condition}
+                </when>
+                <when test="criterion.singleValue" >
+                  and ${criterion.condition} #{criterion.value}
+                </when>
+                <when test="criterion.betweenValue" >
+                  and ${criterion.condition} #{criterion.value} and #{criterion.secondValue}
+                </when>
+                <when test="criterion.listValue" >
+                  and ${criterion.condition}
+                  <foreach collection="criterion.value" item="listItem" open="(" close=")" separator="," >
+                    #{listItem}
+                  </foreach>
+                </when>
+              </choose>
+            </foreach>
+          </trim>
+        </if>
+      </foreach>
+    </where>
+  </sql>
+  <sql id="Base_Column_List" >
+    movieid, moviename, showyear, nation, director, leadactors, screenwriter, picture, averating, numrating, description
+  </sql>
+  
+  <sql id="selectMovieListWhere">
+    <where>
+        <if test="moviename != null" >
+          moviename like "%"#{moviename}"%"
+        </if>
+      </where>
+  </sql>
+  <select id="selectMovieList" parameterType="movie" resultType="movie">
+    SELECT
+      movieid,
+      moviename,
+      showyear,
+      nation,
+      director,
+      leadactors,
+      screenwriter,
+      picture
+    FROM
+      movie 
+    
+    <include refid="selectMovieListWhere"/>
+    <if test="start !=null and rows != null">
+      limit #{start},#{rows}
+    </if>
+  </select>
+  <select id="selectMovieListCount" parameterType="movie" resultType="int">
+    select count(*)
+    from movie
+    <include refid="selectMovieListWhere"/>
+  </select>
+
+
+  <select id="selectByExample" resultMap="BaseResultMap" parameterType="com.dream.po.MovieExample" >
+    select
+    <if test="distinct" >
+      distinct
+    </if>
+    <include refid="Base_Column_List" />
+    from movie
+    <if test="_parameter != null" >
+      <include refid="Example_Where_Clause" />
+    </if>
+    <if test="orderByClause != null" >
+      order by ${orderByClause}
+    </if>
+  </select>
+  <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.Integer" >
+    select 
+    <include refid="Base_Column_List" />
+    from movie
+    where movieid = #{movieid,jdbcType=INTEGER}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer" >
+    delete from movie
+    where movieid = #{movieid,jdbcType=INTEGER}
+  </delete>
+  <delete id="deleteByExample" parameterType="com.dream.po.MovieExample" >
+    delete from movie
+    <if test="_parameter != null" >
+      <include refid="Example_Where_Clause" />
+    </if>
+  </delete>
+  <insert id="insert" parameterType="com.dream.po.Movie" useGeneratedKeys="true" keyProperty="movieid">
+    insert into movie
+    <trim prefix="(" suffix=")" suffixOverrides="," >
+      <if test="moviename != null" >
+        moviename,
+      </if>
+      <if test="showyear != null" >
+        showyear,
+      </if>
+      <if test="nation != null" >
+        nation,
+      </if>
+      <if test="director != null" >
+        director,
+      </if>
+      <if test="leadactors != null" >
+        leadactors,
+      </if>
+      <if test="screenwriter != null" >
+        screenwriter,
+      </if>
+      <if test="picture != null" >
+        picture,
+      </if>
+      <if test="averating != null" >
+        averating,
+      </if>
+      <if test="numrating != null" >
+        numrating,
+      </if>
+      <if test="description != null" >
+        description,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides="," >
+      <if test="moviename != null" >
+        #{moviename,jdbcType=VARCHAR},
+      </if>
+      <if test="showyear != null" >
+        #{showyear,jdbcType=VARCHAR},
+      </if>
+      <if test="nation != null" >
+        #{nation,jdbcType=VARCHAR},
+      </if>
+      <if test="director != null" >
+        #{director,jdbcType=VARCHAR},
+      </if>
+      <if test="leadactors != null" >
+        #{leadactors,jdbcType=VARCHAR},
+      </if>
+      <if test="screenwriter != null" >
+        #{screenwriter,jdbcType=VARCHAR},
+      </if>
+      <if test="picture != null" >
+        #{picture,jdbcType=VARCHAR},
+      </if>
+      <if test="averating != null" >
+        #{averating,jdbcType=DOUBLE},
+      </if>
+      <if test="numrating != null" >
+        #{numrating,jdbcType=INTEGER},
+      </if>
+      <if test="description != null" >
+        #{description,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <select id="countByExample" parameterType="com.dream.po.MovieExample" resultType="java.lang.Integer" >
+    select count(*) from movie
+    <if test="_parameter != null" >
+      <include refid="Example_Where_Clause" />
+    </if>
+  </select>
+  <update id="updateByExampleSelective" parameterType="map" >
+    update movie
+    <set >
+      <if test="record.movieid != null" >
+        movieid = #{record.movieid,jdbcType=INTEGER},
+      </if>
+      <if test="record.moviename != null" >
+        moviename = #{record.moviename,jdbcType=VARCHAR},
+      </if>
+      <if test="record.showyear != null" >
+        showyear = #{record.showyear,jdbcType=DATE},
+      </if>
+      <if test="record.nation != null" >
+        nation = #{record.nation,jdbcType=VARCHAR},
+      </if>
+      <if test="record.director != null" >
+        director = #{record.director,jdbcType=VARCHAR},
+      </if>
+      <if test="record.leadactors != null" >
+        leadactors = #{record.leadactors,jdbcType=VARCHAR},
+      </if>
+      <if test="record.screenwriter != null" >
+        screenwriter = #{record.screenwriter,jdbcType=VARCHAR},
+      </if>
+      <if test="record.picture != null" >
+        picture = #{record.picture,jdbcType=VARCHAR},
+      </if>
+    </set>
+    <if test="_parameter != null" >
+      <include refid="Update_By_Example_Where_Clause" />
+    </if>
+  </update>
+  <update id="updateByExample" parameterType="map" >
+    update movie
+    set movieid = #{record.movieid,jdbcType=INTEGER},
+      moviename = #{record.moviename,jdbcType=VARCHAR},
+      showyear = #{record.showyear,jdbcType=VARCHAR},
+      nation = #{record.nation,jdbcType=VARCHAR},
+      director = #{record.director,jdbcType=VARCHAR},
+      leadactors = #{record.leadactors,jdbcType=VARCHAR},
+      screenwriter = #{record.screenwriter,jdbcType=VARCHAR},
+      picture = #{record.picture,jdbcType=VARCHAR}
+
+    <if test="_parameter != null" >
+      <include refid="Update_By_Example_Where_Clause" />
+    </if>
+  </update>
+  <update id="updateByPrimaryKeySelective" parameterType="com.dream.po.Movie" >
+    update movie
+    <set >
+      <if test="moviename != null" >
+        moviename = #{moviename,jdbcType=VARCHAR},
+      </if>
+      <if test="showyear != null" >
+        showyear = #{showyear,jdbcType=TIMESTAMP},
+      </if>
+      <if test="nation != null" >
+        nation = #{nation,jdbcType=VARCHAR},
+      </if>
+      <if test="director != null" >
+        director = #{director,jdbcType=VARCHAR},
+      </if>
+      <if test="leadactors != null" >
+        leadactors = #{leadactors,jdbcType=VARCHAR},
+      </if>
+      <if test="screenwriter != null" >
+        screenwriter = #{screenwriter,jdbcType=VARCHAR},
+      </if>
+      <if test="picture != null" >
+        picture = #{picture,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where movieid = #{movieid,jdbcType=INTEGER}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.dream.po.Movie" >
+    update movie
+    set moviename = #{moviename,jdbcType=VARCHAR},
+      nation = #{nation,jdbcType=VARCHAR},
+      director = #{director,jdbcType=VARCHAR},
+      leadactors = #{leadactors,jdbcType=VARCHAR},
+      screenwriter = #{screenwriter,jdbcType=VARCHAR},
+      averating = #{averating,jdbcType=DOUBLE},
+      numrating = #{numrating,jdbcType=INTEGER},
+      description = #{description,jdbcType=VARCHAR},
+      picture = #{picture,jdbcType=VARCHAR}
+    where movieid = #{movieid,jdbcType=INTEGER}
+  </update>
+
+  <select id="movieCount" parameterType="Query"
+          resultType="Integer">
+    select count(1) from movie
+    <where>
+      <if test="movieName != null and movieName != ''">
+        moviename like "%"#{movieName}"%"
+      </if>
+      <if test="categoryId != 0">
+        and movieid  IN (select movieid from moviecategory where categoryid=#{categoryId})
+      </if>
+    </where>
+  </select>
+  <select id="selectMovieListByQuery" parameterType="Query"
+          resultType="Movie">
+    select * from movie
+    <where>
+      <if test="movieName != null and movieName != ''">
+        moviename like "%"#{movieName}"%"
+      </if>
+      <if test="categoryId != 0">
+        and movieid  IN (select movieid from moviecategory where categoryid=#{categoryId})
+      </if>
+    </where>
+    limit #{startRow},#{size}
+  </select>
+
+  <!-- ==================== 批量操作优化 ==================== -->
+
+  <insert id="batchInsertMovies" parameterType="java.util.List">
+    INSERT INTO movie (moviename, showyear, nation, director, leadactors, screenwriter, picture, averating, numrating, description)
+    VALUES
+    <foreach collection="movies" item="movie" separator=",">
+      (
+        #{movie.moviename},
+        #{movie.showyear},
+        #{movie.nation},
+        #{movie.director},
+        #{movie.leadactors},
+        #{movie.screenwriter},
+        #{movie.picture},
+        #{movie.averating},
+        #{movie.numrating},
+        #{movie.description}
+      )
+    </foreach>
+  </insert>
+
+  <update id="batchUpdateMovies" parameterType="java.util.List">
+    <foreach collection="movies" item="movie" separator=";">
+      UPDATE movie
+      <set>
+        <if test="movie.moviename != null">moviename = #{movie.moviename},</if>
+        <if test="movie.showyear != null">showyear = #{movie.showyear},</if>
+        <if test="movie.nation != null">nation = #{movie.nation},</if>
+        <if test="movie.director != null">director = #{movie.director},</if>
+        <if test="movie.leadactors != null">leadactors = #{movie.leadactors},</if>
+        <if test="movie.screenwriter != null">screenwriter = #{movie.screenwriter},</if>
+        <if test="movie.picture != null">picture = #{movie.picture},</if>
+        <if test="movie.averating != null">averating = #{movie.averating},</if>
+        <if test="movie.numrating != null">numrating = #{movie.numrating},</if>
+        <if test="movie.description != null">description = #{movie.description},</if>
+      </set>
+      WHERE movieid = #{movie.movieid}
+    </foreach>
+  </update>
+
+  <select id="selectByMovieIds" resultMap="BaseResultMap">
+    SELECT
+    <include refid="Base_Column_List" />
+    FROM movie
+    WHERE movieid IN
+    <foreach collection="movieIds" item="id" open="(" close=")" separator=",">
+      #{id}
+    </foreach>
+    ORDER BY FIELD(movieid,
+    <foreach collection="movieIds" item="id" separator=",">
+      #{id}
+    </foreach>
+    )
+  </select>
+
+  <delete id="deleteByMovieIds">
+    DELETE FROM movie
+    WHERE movieid IN
+    <foreach collection="movieIds" item="id" open="(" close=")" separator=",">
+      #{id}
+    </foreach>
+  </delete>
+
+  <!-- ==================== 高级搜索功能 ==================== -->
+
+  <select id="searchByKeywords" resultMap="BaseResultMap">
+    SELECT
+    <include refid="Base_Column_List" />
+    FROM movie
+    <where>
+      <if test="keywords != null and keywords.size() > 0">
+        <foreach collection="keywords" item="keyword" separator="OR">
+          moviename LIKE CONCAT('%', #{keyword}, '%')
+          OR description LIKE CONCAT('%', #{keyword}, '%')
+        </foreach>
+      </if>
+    </where>
+    ORDER BY averating DESC
+  </select>
+
+  <select id="searchByDirectorAndActor" resultMap="BaseResultMap">
+    SELECT
+    <include refid="Base_Column_List" />
+    FROM movie
+    <where>
+      <if test="director != null and director != ''">
+        director LIKE CONCAT('%', #{director}, '%')
+      </if>
+      <if test="actor != null and actor != ''">
+        AND leadactors LIKE CONCAT('%', #{actor}, '%')
+      </if>
+    </where>
+    ORDER BY averating DESC
+  </select>
+
+  <select id="selectHighQualityMovies" resultMap="BaseResultMap">
+    SELECT
+    <include refid="Base_Column_List" />
+    FROM movie
+    <where>
+      <if test="minRating != null">
+        AND averating &gt;= #{minRating}
+      </if>
+      <if test="maxRating != null">
+        AND averating &lt;= #{maxRating}
+      </if>
+      <if test="minVotes != null">
+        AND numrating &gt;= #{minVotes}
+      </if>
+    </where>
+    ORDER BY averating DESC, numrating DESC
+  </select>
+
+  <select id="selectMoviesByYearRange" resultMap="BaseResultMap">
+    SELECT
+    <include refid="Base_Column_List" />
+    FROM movie
+    <where>
+      <if test="startYear != null">
+        AND showyear &gt;= #{startYear}
+      </if>
+      <if test="endYear != null">
+        AND showyear &lt;= #{endYear}
+      </if>
+    </where>
+    ORDER BY showyear DESC
+  </select>
+
+  <!-- ==================== 推荐系统支持 ==================== -->
+
+  <select id="selectSimilarMovies" resultMap="BaseResultMap">
+    SELECT m.*
+    FROM movie m
+    INNER JOIN moviecategory mc ON m.movieid = mc.movieid
+    WHERE mc.categoryid = #{categoryId}
+    AND m.movieid != #{excludeMovieId}
+    ORDER BY m.averating DESC, m.numrating DESC
+    LIMIT #{limit}
+  </select>
+
+  <select id="selectMoviesBySameDirector" resultMap="BaseResultMap">
+    SELECT
+    <include refid="Base_Column_List" />
+    FROM movie
+    WHERE director LIKE CONCAT('%', #{director}, '%')
+    AND movieid != #{excludeMovieId}
+    ORDER BY averating DESC
+    LIMIT 20
+  </select>
+
+  <select id="selectHotRecommendations" resultMap="BaseResultMap">
+    SELECT
+    <include refid="Base_Column_List" />
+    FROM movie
+    WHERE averating IS NOT NULL
+    AND numrating IS NOT NULL
+    ORDER BY averating DESC, numrating DESC
+    LIMIT #{limit}
+  </select>
+
+  <!-- ==================== 统计分析功能 ==================== -->
+
+  <select id="countMoviesByCategory" resultType="java.util.Map">
+    SELECT c.categoryname AS category, COUNT(mc.movieid) AS count
+    FROM category c
+    LEFT JOIN moviecategory mc ON c.categoryid = mc.categoryid
+    GROUP BY c.categoryid, c.categoryname
+    ORDER BY count DESC
+  </select>
+
+  <select id="countMoviesByYear" resultType="java.util.Map">
+    SELECT showyear AS year, COUNT(*) AS count
+    FROM movie
+    WHERE showyear IS NOT NULL
+    GROUP BY showyear
+    ORDER BY year DESC
+  </select>
+
+  <select id="selectTopRatedMovies" resultMap="BaseResultMap">
+    SELECT
+    <include refid="Base_Column_List" />
+    FROM movie
+    WHERE averating IS NOT NULL
+    AND numrating &gt;= 100
+    ORDER BY averating DESC
+    LIMIT #{limit}
+  </select>
+
+  <select id="countMoviesByActor" resultType="java.lang.Integer">
+    SELECT COUNT(*)
+    FROM movie
+    WHERE leadactors LIKE CONCAT('%', #{actorName}, '%')
+  </select>
+
+  <!-- ==================== 时间维度查询 ==================== -->
+
+  <select id="selectRecentMovies" resultMap="BaseResultMap">
+    SELECT
+    <include refid="Base_Column_List" />
+    FROM movie
+    WHERE showyear IS NOT NULL
+    AND showyear &gt;= YEAR(CURDATE()) - #{years}
+    ORDER BY showyear DESC, averating DESC
+  </select>
+
+  <select id="selectNewestMovies" resultMap="BaseResultMap">
+    SELECT
+    <include refid="Base_Column_List" />
+    FROM movie
+    ORDER BY showyear DESC, movieid DESC
+    LIMIT #{limit}
+  </select>
+
+  <!-- ==================== 复合条件查询 ==================== -->
+
+  <select id="selectByMultipleCriteria" resultMap="BaseResultMap">
+    SELECT DISTINCT m.*
+    FROM movie m
+    <if test="categoryId != null">
+      INNER JOIN moviecategory mc ON m.movieid = mc.movieid
+    </if>
+    <where>
+      <if test="categoryId != null">
+        AND mc.categoryid = #{categoryId}
+      </if>
+      <if test="minRating != null">
+        AND m.averating &gt;= #{minRating}
+      </if>
+      <if test="startYear != null">
+        AND m.showyear &gt;= #{startYear}
+      </if>
+      <if test="endYear != null">
+        AND m.showyear &lt;= #{endYear}
+      </if>
+    </where>
+    ORDER BY m.averating DESC, m.numrating DESC
+    LIMIT #{offset}, #{limit}
+  </select>
+
+  <select id="selectExcludingBrowsed" resultMap="BaseResultMap">
+    SELECT
+    <include refid="Base_Column_List" />
+    FROM movie
+    <where>
+      <if test="browsedMovieIds != null and browsedMovieIds.size() > 0">
+        movieid NOT IN
+        <foreach collection="browsedMovieIds" item="id" open="(" close=")" separator=",">
+          #{id}
+        </foreach>
+      </if>
+    </where>
+    ORDER BY averating DESC, numrating DESC
+    LIMIT #{limit}
+  </select>
+
+</mapper>

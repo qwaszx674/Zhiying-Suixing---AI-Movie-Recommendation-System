@@ -1,0 +1,5 @@
+Scrapy>=2.11.0
+mysql-connector-python>=8.2.0
+Pillow>=10.0.0
+service-identity>=21.1.0
+pyOpenSSL>=23.3.0

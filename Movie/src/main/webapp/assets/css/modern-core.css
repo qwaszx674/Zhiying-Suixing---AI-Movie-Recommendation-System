@@ -1,0 +1,74 @@
+/* 1. 引入现代字体 */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+:root {
+    --primary: #0071e3; /* 苹果蓝 */
+    --bg: #f5f5f7; /* 极简浅灰背景 */
+    --card-bg: rgba(255, 255, 255, 0.85);
+    --text-main: #1d1d1f; /* 现代深黑 */
+    --text-sub: #86868b; /* 辅助灰 */
+    --radius: 20px; /* 大圆角 */
+    --shadow: 0 10px 40px rgba(0,0,0,0.06);
+    --blur: blur(20px);
+}
+
+body {
+    background-color: var(--bg) !important;
+    font-family: 'Inter', "PingFang SC", sans-serif !important;
+    color: var(--text-main);
+    letter-spacing: -0.02em;
+}
+
+/* 2. 玻璃拟态导航栏 (覆盖原有 .navbar) */
+.navbar-modern {
+    background: rgba(255, 255, 255, 0.7) !important;
+    backdrop-filter: var(--blur);
+    -webkit-backdrop-filter: var(--blur);
+    border: none !important;
+    border-bottom: 1px solid rgba(0,0,0,0.05) !important;
+    padding: 15px 0;
+    position: sticky;
+    top: 0;
+    z-index: 2000;
+}
+
+/* 3. 高级卡片组件 (用于 index.jsp 和 profile.jsp) */
+.movie-card-modern {
+    background: #fff;
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(0,0,0,0.02);
+    margin-bottom: 30px;
+}
+
+    .movie-card-modern:hover {
+        transform: translateY(-10px) scale(1.02);
+        box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+    }
+
+    .movie-card-modern .poster {
+        width: 100%;
+        aspect-ratio: 2/3;
+        object-fit: cover;
+    }
+
+/* 4. 按钮风格 - 大厂极简感 */
+.btn-modern {
+    border-radius: 30px !important;
+    padding: 12px 28px !important;
+    font-weight: 600 !important;
+    transition: 0.3s;
+    border: none !important;
+}
+
+.btn-primary-modern {
+    background: var(--text-main) !important;
+    color: #fff !important;
+}
+
+    .btn-primary-modern:hover {
+        background: #000 !important;
+        transform: scale(1.05);
+    }

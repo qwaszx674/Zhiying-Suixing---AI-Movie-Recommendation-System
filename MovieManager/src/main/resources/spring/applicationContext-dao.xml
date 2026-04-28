@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ================================================
+  Spring DAO 层配置文件
+  ================================================
+  功能：
+  - 加载数据库配置文件
+  - 配置 Druid 数据源
+  - 集成 MyBatis 与 Spring
+  - 配置 Mapper 自动扫描
+
+
+  ================================================
+-->
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:context="http://www.springframework.org/schema/context" xmlns:p="http://www.springframework.org/schema/p"
+	xmlns:aop="http://www.springframework.org/schema/aop" xmlns:tx="http://www.springframework.org/schema/tx"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-4.0.xsd
+	http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context-4.0.xsd
+	http://www.springframework.org/schema/aop http://www.springframework.org/schema/aop/spring-aop-4.0.xsd http://www.springframework.org/schema/tx http://www.springframework.org/schema/tx/spring-tx-4.0.xsd
+	http://www.springframework.org/schema/util http://www.springframework.org/schema/util/spring-util-4.0.xsd">
+	
+	<!-- ========== 加载数据库配置文件 ========== -->
+	<!-- 读取 classpath 下的 jdbc.properties 文件 -->
+	<context:property-placeholder location="classpath:jdbc.properties" />
+	
+	<!-- ========== 配置 Druid 数据源 ========== -->
+	<bean id="dataSource" class="com.alibaba.druid.pool.DruidDataSource">
+		<!-- 数据库驱动 -->
+		<property name="driverClassName" value="${jdbc.driver}" />
+		<!-- 数据库连接 URL -->
+		<property name="url" value="${jdbc.url}" />
+		<!-- 数据库用户名 -->
+		<property name="username" value="${jdbc.username}" />
+		<!-- 数据库密码 -->
+		<property name="password" value="${jdbc.password}" />
+
+		<!-- 连接池监控配置 -->
+		<!-- 借出连接时不测试 -->
+		<property name="testOnBorrow" value="false" />
+		<!-- 归还连接时不测试 -->
+		<property name="testOnReturn" value="false" />
+		<!-- 空闲时测试连接有效性 -->
+		<property name="testWhileIdle" value="true" />
+		<!-- 检测间隔时间（毫秒） -->
+		<property name="timeBetweenEvictionRunsMillis" value="60000" />
+		<!-- 最小空闲时间（毫秒） -->
+		<property name="minEvictableIdleTimeMillis" value="300000" />
+		<!-- 验证查询语句 -->
+		<property name="validationQuery" value="SELECT 1" />
+	</bean>
+	
+	<!-- ========== 配置 MyBatis SqlSessionFactory ========== -->
+	<bean id="sqlSessionFactoryBean" class="org.mybatis.spring.SqlSessionFactoryBean">
+		<!-- 设置 MyBatis 核心配置文件路径 -->
+		<property name="configLocation" value="classpath:mybatis/SqlMapConfig.xml" />
+		<!-- 设置数据源引用 -->
+		<property name="dataSource" ref="dataSource" />
+	</bean>
+	
+	<!-- ========== 配置 Mapper 接口扫描 ========== -->
+	<bean class="org.mybatis.spring.mapper.MapperScannerConfigurer">
+		<!-- 设置 Mapper 接口所在的包路径 -->
+		<property name="basePackage" value="com.dream.mapper" />
+	</bean>
+</beans>

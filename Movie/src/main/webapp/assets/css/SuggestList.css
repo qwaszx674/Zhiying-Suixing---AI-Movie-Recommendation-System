@@ -1,0 +1,48 @@
+/**
+ * ================================================
+ * 搜索建议下拉列表样式
+ * ================================================
+ * 功能：搜索框自动补全下拉提示
+ *
+ * @author Movie System Team
+ * @version 2.0
+ * ================================================
+ */
+
+/* ========== 搜索建议容器 ========== */
+.suggest {
+    position: absolute;
+    z-index: 999;
+    width: auto;
+    height: auto;
+    max-height: 60%;
+    background-color: #ffffff;
+    border: 1px solid #999999;
+    overflow: auto;
+}
+
+/* 建议列表 */
+.suggest ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* 列表项 */
+.suggest ul li {
+    padding: 3px;
+    font-size: 14px;
+    line-height: 25px;
+    cursor: pointer;
+    border: 0.5px solid #e1edf7;
+}
+
+/* 悬停效果 */
+.suggest ul li:hover {
+    background-color: #eef9eb;
+}
+
+/* 文本内容 */
+.suggest ul li span {
+    color: #494949;
+}

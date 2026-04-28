@@ -1,0 +1,95 @@
+/**
+ * ================================================
+ * Highlight.js 代码高亮样式
+ * ================================================
+
+ * 用途：代码块语法高亮显示
+
+ * ================================================
+ */
+
+/* ========== 代码容器基础样式 ========== */
+.hljs {
+    display: block;
+    overflow-x: auto;
+    padding: 0.5em;
+    background: #F0F0F0;
+}
+
+/* ========== 基础文本颜色 ========== */
+.hljs,
+.hljs-subst {
+    color: #444444;
+}
+
+.hljs-comment {
+    color: #888888;
+}
+
+/* 关键字加粗 */
+.hljs-keyword,
+.hljs-attribute,
+.hljs-selector-tag,
+.hljs-meta-keyword,
+.hljs-doctag,
+.hljs-name {
+    font-weight: bold;
+}
+
+/* ========== 用户定义类型颜色 ========== */
+.hljs-type,
+.hljs-string,
+.hljs-number,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-quote,
+.hljs-template-tag,
+.hljs-deletion {
+    color: #880000;
+}
+
+.hljs-title,
+.hljs-section {
+    color: #880000;
+    font-weight: bold;
+}
+
+.hljs-regexp,
+.hljs-symbol,
+.hljs-variable,
+.hljs-template-variable,
+.hljs-link,
+.hljs-selector-attr,
+.hljs-selector-pseudo {
+    color: #BC6060;
+}
+
+/* ========== 语言特定颜色 ========== */
+.hljs-literal {
+    color: #78A960;
+}
+
+.hljs-built_in,
+.hljs-bullet,
+.hljs-code,
+.hljs-addition {
+    color: #397300;
+}
+
+/* ========== 元数据颜色 ========== */
+.hljs-meta {
+    color: #1f7199;
+}
+
+.hljs-meta-string {
+    color: #4d99bf;
+}
+
+/* ========== 其他效果 ========== */
+.hljs-emphasis {
+    font-style: italic;
+}
+
+.hljs-strong {
+    font-weight: bold;
+}

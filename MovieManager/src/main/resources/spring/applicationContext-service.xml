@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ================================================
+  Spring Service 层配置文件
+  ================================================
+  功能：
+  - 扫描 Service 组件并注册到 Spring 容器
+  - 导入 Shiro 安全配置
+
+
+  ================================================
+-->
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:context="http://www.springframework.org/schema/context" xmlns:p="http://www.springframework.org/schema/p"
+	xmlns:aop="http://www.springframework.org/schema/aop" xmlns:tx="http://www.springframework.org/schema/tx"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-4.0.xsd
+	http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context-4.0.xsd
+	http://www.springframework.org/schema/aop http://www.springframework.org/schema/aop/spring-aop-4.0.xsd http://www.springframework.org/schema/tx http://www.springframework.org/schema/tx/spring-tx-4.0.xsd
+	http://www.springframework.org/schema/util http://www.springframework.org/schema/util/spring-util-4.0.xsd">
+
+	<!-- ========== 扫描 Service 组件 ========== -->
+	<!-- 自动扫描 com.dream.service 包及其子包下的 @Service 注解类 -->
+	<context:component-scan base-package="com.dream.service" />
+
+	<!-- ========== 导入 Shiro 安全配置 ========== -->
+	<import resource="spring-shiro.xml"/>
+</beans>
